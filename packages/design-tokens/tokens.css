@@ -73,7 +73,7 @@
 }
 
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme='light']) {
     --color-bg: var(--psf-navy-950);
     --color-surface: var(--psf-navy-900);
     --color-surface-muted: var(--psf-navy-800);

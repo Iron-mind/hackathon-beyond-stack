@@ -17,6 +17,7 @@ Guía para agentes de IA y personas que trabajen en este repositorio.
 ```text
 .
 ├─ apps/
+│  ├─ docs/              # Especificaciones del core de IROVAK
 │  ├─ landing/           # Landing IROVAK: HTML + CSS + JS, servido con Vite
 │  └─ web/               # Plataforma: React 19 + TypeScript + Vite
 ├─ packages/
@@ -38,7 +39,7 @@ src/
 │  ├─ layouts/           # AppLayout (header, main, footer) y RouteErrorPage
 │  └─ router.tsx         # Definición central de rutas
 ├─ features/             # Una carpeta por funcionalidad de negocio
-│  ├─ home/              # Página de inicio del scaffold
+│  ├─ core/              # Cuenta, billetera, familias y planificación de IROVAK
 │  └─ not-found/
 ├─ shared/               # Código reutilizable sin lógica de negocio
 │  ├─ api/               # Cliente HTTP y contratos con el backend
@@ -135,8 +136,8 @@ puede introducir colores, tipografías o estilos por fuera del sistema.
   - `--psf-lime-300` `#CEF324`: acento principal (CTA) y highlights.
   - `--psf-neutral-50` `#F4F4F6`: fondo en tema claro.
 - **Tipografía**: Sora para títulos y marca, Inter para cuerpo/datos, DM Sans como apoyo.
-- **Temas**: ambas apps soportan claro/oscuro (`prefers-color-scheme`; la landing además tiene
-  toggle manual con `data-theme`).
+- **Temas**: la landing admite claro/oscuro y cambio manual con `data-theme`. El core fija el tema
+  claro según sus especificaciones.
 - Si falta un tono, agrégalo a `palette.css` y consúmelo por variable. No escribas hex nuevos en
   componentes: los únicos hex permitidos fuera de `palette.css` son los SVG/assets donde `var()` no
   es fiable (logo, favicon, mapa) y deben coincidir con la paleta.
