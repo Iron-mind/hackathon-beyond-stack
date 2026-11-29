@@ -4,7 +4,8 @@ Guía para agentes de IA y personas que trabajen en este repositorio.
 
 ## Contexto
 
-- Proyecto: **Plata sin fronteras**, propuesta para el Hackathon Beyond Stack.
+- Proyecto: **Plata sin fronteras**, propuesta para el Hackathon Beyond Stack. La landing usa la
+  identidad **IROVAK (Family Care AI)** de la demo.
 - Estado: prototipo en exploración. El problema, el usuario y el alcance se definen en [README.md](./README.md).
 - Antes de implementar producto, lee el README. Si una funcionalidad no responde a un problema
   definido ahí, no la agregues: primero documenta la decisión.
@@ -19,11 +20,12 @@ Guía para agentes de IA y personas que trabajen en este repositorio.
 ├─ packages/
 │  └─ design-tokens/     # Tokens de diseño de la plataforma (CSS custom properties)
 ├─ scripts/
-│  └─ assemble-deploy.mjs # Ensambla landing + plataforma en dist/ para Firebase
-├─ firebase.json         # Hosting: landing en / y plataforma en /home/
+│  └─ assemble-deploy.mjs  # Ensambla landing + plataforma en dist/ para Firebase
+├─ firebase.json           # Hosting: landing en / y plataforma en /home/
+├─ .firebaserc             # Proyecto Firebase vinculado (irovak)
 ├─ AGENTS.md
 ├─ README.md
-└─ package.json          # Workspaces npm y scripts raíz
+└─ package.json            # Workspaces npm y scripts raíz
 ```
 
 ### `apps/web/src`
@@ -87,6 +89,13 @@ Ejecuta todo desde la raíz del repositorio. Requiere Node.js >= 22.12.
   SPA. Si cambia la ruta de la plataforma, actualiza `vite.config.ts`, `firebase.json` y
   `scripts/assemble-deploy.mjs` juntos.
 - `.firebaserc` vincula el repositorio con el proyecto `irovak` (sitio `irovak.web.app`).
+
+Requiere `firebase-tools` instalado y la sesión iniciada (`firebase login`). Para validar el
+hosting sin publicar nada:
+
+```bash
+firebase deploy --only hosting --dry-run
+```
 
 ## Convenciones de código
 
@@ -167,3 +176,5 @@ Ejecuta todo desde la raíz del repositorio. Requiere Node.js >= 22.12.
 2. La UI se probó en viewport móvil y de escritorio; el foco es visible y se navega con teclado.
 3. No se agregaron secretos, datos reales ni dependencias innecesarias.
 4. Si cambió la estructura, los comandos o las variables de entorno, actualiza este archivo y el README.
+5. Si tocaste rutas, `base`, `firebase.json` o el ensamblado, corre `npm run build:deploy` y
+   `firebase deploy --only hosting --dry-run`.
