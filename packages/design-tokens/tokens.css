@@ -1,37 +1,11 @@
 /*
  * Tokens de diseño de la plataforma web.
- * Paleta base: --psf-navy (primary) · --psf-blue (secondary) · --psf-lime (tertiary) · --psf-neutral (neutral)
- * Consumir los tokens semánticos (--color-*, --psf-text-*) en los componentes;
- * la paleta (--psf-*) es solo para definir esos alias.
+ * La paleta base vive en palette.css (compartida con la landing).
+ * Consumir los tokens semánticos (--color-*, --psf-text-*) en los componentes.
  */
+@import './palette.css';
+
 :root {
-  /* Paleta */
-  --psf-navy-950: #0a192f;
-  --psf-navy-900: #112240;
-  --psf-navy-800: #172a45;
-  --psf-navy-700: #22314d;
-
-  --psf-blue-50: #e8f0fe;
-  --psf-blue-400: #60a5fa;
-  --psf-blue-500: #3b82f6;
-  --psf-blue-600: #2563eb;
-  --psf-blue-700: #1d4ed8;
-
-  --psf-lime-300: #cef324;
-
-  --psf-neutral-50: #f4f4f6;
-  --psf-neutral-100: #e9ebf0;
-  --psf-neutral-200: #e1e4ea;
-
-  --psf-slate-400: #93a1b8;
-  --psf-slate-500: #55627d;
-
-  --psf-green-600: #15803d;
-  --psf-green-400: #4ade80;
-  --psf-red-600: #dc2626;
-  --psf-red-400: #f87171;
-  --psf-white: #ffffff;
-
   /* Tipografía */
   --psf-font-sans:
     ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;

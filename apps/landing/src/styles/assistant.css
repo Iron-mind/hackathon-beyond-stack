@@ -165,8 +165,8 @@
 .alert {
   padding: 9px;
   font-size: 13px;
-  background: rgb(239 68 68 / 0.12);
-  border: 1px solid #ef4444;
+  background: color-mix(in srgb, var(--psf-red-500) 12%, transparent);
+  border: 1px solid var(--psf-red-500);
   border-radius: 12px;
 }
 
@@ -179,16 +179,16 @@
 }
 
 .CRITICAL {
-  color: #fff;
-  background: #ef4444;
+  color: var(--psf-white);
+  background: var(--psf-red-500);
 }
 
 .HIGH {
-  background: #fbbf24;
+  background: var(--psf-amber-400);
 }
 
 .MEDIUM {
-  background: #93c5fd;
+  background: var(--psf-blue-300);
 }
 
 .PLANNED {
@@ -221,6 +221,6 @@
 }
 
 #mic.on {
-  color: #fff;
-  background: #ef4444;
+  color: var(--psf-white);
+  background: var(--psf-red-500);
 }

@@ -1,0 +1,39 @@
+/*
+ * Paleta de marca compartida por la landing y la plataforma web.
+ * Fuente única de verdad para el color: no escribas estos valores hex en componentes.
+ * La landing los mapea a sus roles (--primary, --secondary, …) en apps/landing/src/styles/tokens.css
+ * y la plataforma los expone como --color-* en tokens.css.
+ */
+:root {
+  --psf-navy-950: #0a192f;
+  --psf-navy-900: #112240;
+  --psf-navy-850: #16243d;
+  --psf-navy-800: #172a45;
+  --psf-navy-750: #1e2f50;
+  --psf-navy-700: #22314d;
+  --psf-navy-650: #2a3d5f;
+
+  --psf-blue-50: #e8f0fe;
+  --psf-blue-300: #93c5fd;
+  --psf-blue-400: #60a5fa;
+  --psf-blue-500: #3b82f6;
+  --psf-blue-600: #2563eb;
+  --psf-blue-700: #1d4ed8;
+
+  --psf-lime-300: #cef324;
+
+  --psf-neutral-50: #f4f4f6;
+  --psf-neutral-100: #e9ebf0;
+  --psf-neutral-200: #e1e4ea;
+
+  --psf-slate-400: #93a1b8;
+  --psf-slate-500: #55627d;
+
+  --psf-amber-400: #fbbf24;
+  --psf-green-600: #15803d;
+  --psf-green-400: #4ade80;
+  --psf-red-500: #ef4444;
+  --psf-red-600: #dc2626;
+  --psf-red-400: #f87171;
+  --psf-white: #ffffff;
+}

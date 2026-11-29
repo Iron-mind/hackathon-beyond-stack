@@ -18,7 +18,7 @@ Guía para agentes de IA y personas que trabajen en este repositorio.
 │  ├─ landing/           # Landing IROVAK: HTML + CSS + JS, servido con Vite
 │  └─ web/               # Plataforma: React 19 + TypeScript + Vite
 ├─ packages/
-│  └─ design-tokens/     # Tokens de diseño de la plataforma (CSS custom properties)
+│  └─ design-tokens/     # Paleta compartida y tokens de la plataforma
 ├─ scripts/
 │  └─ assemble-deploy.mjs  # Ensambla landing + plataforma en dist/ para Firebase
 ├─ firebase.json           # Hosting: landing en / y plataforma en /home/
@@ -122,16 +122,31 @@ firebase deploy --only hosting --dry-run
 - `shared/` no puede importar de `features/` ni de `app/`.
 - Una feature no importa archivos internos de otra feature: solo su `index.ts`.
 
+### Diseño y marca
+
+La landing y la plataforma son el mismo producto y comparten identidad visual. Ninguna de las dos
+puede introducir colores, tipografías o estilos por fuera del sistema.
+
+- **Paleta única** en `packages/design-tokens/palette.css`:
+  - `--psf-navy-950` `#0A192F`: texto principal y superficies oscuras.
+  - `--psf-blue-600` `#2563EB`: acciones, enlaces, foco y énfasis.
+  - `--psf-lime-300` `#CEF324`: acento principal (CTA) y highlights.
+  - `--psf-neutral-50` `#F4F4F6`: fondo en tema claro.
+- **Tipografía**: Sora para títulos y marca, Inter para cuerpo/datos, DM Sans como apoyo.
+- **Temas**: ambas apps soportan claro/oscuro (`prefers-color-scheme`; la landing además tiene
+  toggle manual con `data-theme`).
+- Si falta un tono, agrégalo a `palette.css` y consúmelo por variable. No escribas hex nuevos en
+  componentes: los únicos hex permitidos fuera de `palette.css` son los SVG/assets donde `var()` no
+  es fiable (logo, favicon, mapa) y deben coincidir con la paleta.
+- La landing mapea la paleta a sus roles (`--primary`, `--secondary`, `--tertiary`, `--neutral`) en
+  `apps/landing/src/styles/tokens.css`; la plataforma la expone como `--color-*` en
+  `packages/design-tokens/tokens.css`.
+
 ### Estilos
 
-- La plataforma toma sus tokens de `packages/design-tokens/tokens.css` (tokens semánticos
-  `--color-*`, `--psf-*`). Paleta base: `--psf-navy` (#0A192F), `--psf-blue` (#2563EB),
-  `--psf-lime` (#CEF324) y `--psf-neutral` (#F4F4F6). No escribas valores hex ni tamaños mágicos
-  en sus componentes.
-- La landing tiene su propia capa de marca IROVAK en `apps/landing/src/styles/tokens.css`
-  (`--primary` #0A192F, `--secondary` #2563EB, `--tertiary` #CEF324, `--neutral` #F4F4F6). Si la
-  plataforma adopta la identidad de la landing, mover esos valores a `packages/design-tokens` en
-  lugar de duplicarlos.
+- La plataforma consume `packages/design-tokens/tokens.css` (que importa `palette.css`) y usa los
+  tokens semánticos `--color-*` y `--psf-*`. No uses valores hex ni tamaños mágicos en componentes.
+- La landing consume `palette.css` y sus roles viven en `apps/landing/src/styles/tokens.css`.
 - Nombres de clase tipo BEM: `.card`, `.card__title`, `.btn--primary`.
 - Los estilos de un componente van en un CSS contiguo importado por ese componente.
 - Sin estilos inline, salvo valores calculados en tiempo de ejecución.

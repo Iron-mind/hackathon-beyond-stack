@@ -34,7 +34,7 @@ El repositorio es un monorepo con npm workspaces:
 │  ├─ landing/          # Sitio publico: HTML + CSS + JS (Vite)
 │  └─ web/              # Plataforma web: React + TypeScript (Vite)
 ├─ packages/
-│  └─ design-tokens/    # Tokens de diseno de la plataforma (variables CSS)
+│  └─ design-tokens/    # Paleta compartida y tokens de diseno (variables CSS)
 ├─ scripts/
 │  └─ assemble-deploy.mjs # Une ambos builds en dist/ para Firebase
 ├─ firebase.json        # Hosting: landing en / y plataforma en /home/
@@ -175,13 +175,13 @@ Antes de implementar, se debe decidir:
 
 ## Tecnologias
 
-| Capa       | Eleccion                                                                                                       | Motivo                                                   |
-| ---------- | -------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------- |
-| Landing    | HTML + CSS + JavaScript, servida con Vite                                                                      | Sitio publico liviano y facil de desplegar               |
-| Plataforma | React 19 + TypeScript + Vite                                                                                   | Componentes, tipado estricto y recarga rapida            |
-| Ruteo      | React Router                                                                                                   | Rutas declarativas y manejo de errores                   |
-| Estilos    | CSS con variables: `packages/design-tokens` (plataforma) y `apps/landing/src/styles/tokens.css` (marca IROVAK) | Paleta compartida: #0A192F · #2563EB · #CEF324 · #F4F4F6 |
-| Calidad    | Oxlint + Prettier                                                                                              | Lint y formato homogeneos                                |
+| Capa       | Eleccion                                                                   | Motivo                                         |
+| ---------- | -------------------------------------------------------------------------- | ---------------------------------------------- |
+| Landing    | HTML + CSS + JavaScript, servida con Vite                                  | Sitio publico liviano y facil de desplegar     |
+| Plataforma | React 19 + TypeScript + Vite                                               | Componentes, tipado estricto y recarga rapida  |
+| Ruteo      | React Router                                                               | Rutas declarativas y manejo de errores         |
+| Estilos    | Paleta compartida en `packages/design-tokens/palette.css` + tokens por app | Consistencia visual entre landing y plataforma |
+| Calidad    | Oxlint + Prettier                                                          | Lint y formato homogeneos                      |
 
 La eleccion de backend, persistencia e integraciones sigue pendiente y depende del flujo elegido.
 No se debe seleccionar una tecnologia solo por popularidad o complejidad.
