@@ -7,37 +7,54 @@ export interface VoiceProfile {
 }
 
 const locales: Record<AssistantDialect, string> = {
-  neutro: 'es-419', peruano: 'es-PE', colombiano: 'es-CO', argentino: 'es-AR',
-  mexicano: 'es-MX', chileno: 'es-CL', ingles: 'en-US',
+  neutro: 'es-419',
+  peruano: 'es-PE',
+  colombiano: 'es-CO',
+  argentino: 'es-AR',
+  mexicano: 'es-MX',
+  chileno: 'es-CL',
+  ingles: 'en-US',
+}
+
+const regionDialects: Record<string, AssistantDialect> = {
+  PE: 'peruano', CO: 'colombiano', AR: 'argentino', MX: 'mexicano', CL: 'chileno',
 }
 
 export function detectVoiceProfile(country?: string | null): VoiceProfile {
-  const browserLocales = navigator.languages?.length ? navigator.languages : [navigator.language]
-  const region = country?.toLower() ?? browserLocales.join(',').toLower()
-  let dialect: AssistantDialect = 'neutro'
-
-  if (region === 'us' || browserLocales.some((locale) => locale.toLower().startsWith('en'))) {
-    return { language: 'en', dialect: 'ingles', locale: locales.ingles }
+  const localesFromBrowser = navigator.languages?.length ? navigator.languages : [navigator.language]
+  const region = country?.toUpperCase()
+  if (region === 'US') return { language: 'en', dialect: 'ingles', locale: locales.ingles }
+  if (region && regionDialects[region]) {
+    const dialect = regionDialects[region]
+    return { language: 'es', dialect, locale: locales[dialect] }
   }
-  if (region === 'pe' || browserLocales.some((locale) => locale.toLower().includes('-pe'))) dialect = 'peruano'
-  else if (region === 'co' || browserLocales.some((locale) => locale.toLower().includes('-co'))) dialect = 'colombiano'
-  else if (region === 'ar' || browserLocales.some((locale) => locale.toLower().includes('-ar'))) dialect = 'argentino'
-  else if (region === 'mx' || browserLocales.some((locale) => locale.toLower().includes('-mx'))) dialect = 'mexicano'
-  else if (region === 'cl' || browserLocales.some((locale) => locale.toLower().includes('-cl'))) dialect = 'chileno'
-
-  return { language: 'es', dialect, locale: locales[dialect] }
+  const english = localesFromBrowser.find((locale) => locale.toLowerCase().startsWith('en'))
+  if (english) return { language: 'en', dialect: 'ingles', locale: 'en-US' }
+  for (const locale of localesFromBrowser) {
+    const match = locale.match(/-(PE|CO|AR|MX|CL)(?:-|$)/i)
+    if (match) {
+      const dialect = regionDialects[match[1].toUpperCase()]
+      return { language: 'es', dialect, locale: locales[dialect] }
+    }
+  }
+  return { language: 'es', dialect: 'neutro', locale: locales.neutro }
 }
 
 export function detectLanguageFromText(text: string, fallback: VoiceProfile): VoiceProfile {
-  const lower = text.toLower()
-  if (/\b(hello|hi|help|family|money|please|urgent|today)\b/.test(lower)) {
-    return { language: 'en', dialect: 'ingles', locale: 'en-US' }
+  const lower = text.toLocaleLowerCase()
+  if (/\b(hello|hi|help|family|money|please|urgent|today|my mother|my father)\b/.test(lower)) {
+    return { language: 'en', dialect: 'ingles', locale: locales.ingles }
   }
-  if (/\b(che|vos|querés|dale|plata)\b/.test(lower)) return { language: 'es', dialect: 'argentino', locale: 'es-AR' }
-  if (/\b(parce|bacano|chimba|güevón)\b/.test(lower)) return { language: 'es', dialect: 'colombiano', locale: 'es-CO' }
-  if (/\b(ahorita|mande|güey)\b/.test(lower)) return { language: 'es', dialect: 'mexicano', locale: 'es-MX' }
-  if (/\b(poh|weón|bacán|cachai)\b/.test(lower)) return { language: 'es', dialect: 'chileno', locale: 'es-CL' }
-  if (/\b(nomás|causa|jato|palta)\b/.test(lower)) return { language: 'es', dialect: 'peruano', locale: 'es-PE' }
+  const dialects: [RegExp, AssistantDialect][] = [
+    [/\b(che|vos|querés|dale|laburo)\b/, 'argentino'],
+    [/\b(parce|bacano|chimba|sumercé)\b/, 'colombiano'],
+    [/\b(ahorita|mande|güey|órale)\b/, 'mexicano'],
+    [/\b(poh|weón|bacán|cachai)\b/, 'chileno'],
+    [/\b(nomás|causa|jato|palta)\b/, 'peruano'],
+  ]
+  for (const [pattern, dialect] of dialects) {
+    if (pattern.test(lower)) return { language: 'es', dialect, locale: locales[dialect] }
+  }
   return fallback
 }
 
@@ -47,9 +64,11 @@ export function speakText(text: string, profile: VoiceProfile) {
   const utterance = new SpeechSynthesisUtterance(text)
   utterance.lang = profile.locale
   utterance.rate = 1
+  utterance.pitch = 1
   const voices = speechSynthesis.getVoices()
-  utterance.voice = voices.find((voice) => voice.lang.toLowerCase() === profile.locale) ??
-    voices.find((voice) => voice.lang.toLowerCase().startsWith(profile.language === 'en' ? 'en' : 'es'))
+  const voice = voices.find((item) => item.lang.toLowerCase() === profile.locale.toLowerCase()) ??
+    voices.find((item) => item.lang.toLowerCase().startsWith(profile.language))
+  if (voice) utterance.voice = voice
   speechSynthesis.speak(utterance)
 }
 
