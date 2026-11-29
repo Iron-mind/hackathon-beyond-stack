@@ -1,12 +1,14 @@
 import { Link } from 'react-router'
 import { BalanceSummary } from './BalanceSummary'
-import { currencies, money } from '../currencies'
+import { currencies } from '../currencies'
 import { balance, transactionsFor } from '../ledger'
+import { useMoney } from '../privacy'
 import { activeUser, useDemo } from '../store'
 import { TransactionList } from './TransactionList'
 
 export function WalletPage() {
   const { state } = useDemo()
+  const fmt = useMoney()
   const user = activeUser(state)!
   return (
     <div className="core-stack">
@@ -47,7 +49,7 @@ export function WalletPage() {
                 {currency}
                 {currency === 'USDC' || currency === 'USDT' ? ' · Stablecoin' : ''}
               </span>
-              <strong>{money(balance(state, user.id, currency), currency)}</strong>
+              <strong>{fmt(balance(state, user.id, currency), currency)}</strong>
             </li>
           ))}
         </ul>

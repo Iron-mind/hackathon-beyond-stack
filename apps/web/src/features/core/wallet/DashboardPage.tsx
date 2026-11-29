@@ -1,13 +1,15 @@
 import { Link } from 'react-router'
 import { BalanceSummary } from './BalanceSummary'
-import { currencies, money } from '../currencies'
+import { currencies } from '../currencies'
 import { available, balance, transactionsFor } from '../ledger'
 import { project } from '../planner/planning'
+import { useMoney } from '../privacy'
 import { activeUser, useDemo } from '../store'
 import { TransactionList } from './TransactionList'
 
 export function DashboardPage() {
   const { state } = useDemo()
+  const fmt = useMoney()
   const user = activeUser(state)!
   const families = Object.values(state.families).filter((family) => family.members[user.id])
   const pending = state.withdrawals.filter(
@@ -54,7 +56,7 @@ export function DashboardPage() {
             {heldCurrencies.slice(0, 5).map((currency) => (
               <li className="core-row" key={currency}>
                 <span>{currency}</span>
-                <strong>{money(balance(state, user.id, currency), currency)}</strong>
+                <strong>{fmt(balance(state, user.id, currency), currency)}</strong>
               </li>
             ))}
           </ul>
@@ -72,7 +74,7 @@ export function DashboardPage() {
                 <li key={family.id}>
                   <Link className="core-row" to={'/familias/' + family.id}>
                     <strong>{family.name}</strong>
-                    <span>{money(available(state, family))}</span>
+                    <span>{fmt(available(state, family))}</span>
                   </Link>
                 </li>
               ))}
@@ -105,7 +107,7 @@ export function DashboardPage() {
           {projection && plan ? (
             <>
               <p>{plan.name}</p>
-              <strong className="core-figure">{money(projection.final)}</strong>
+              <strong className="core-figure">{fmt(projection.final)}</strong>
               <p>
                 Saldo proyectado en {plan.horizon} períodos ·{' '}
                 {projection.net < 0 ? 'Déficit' : projection.net > 0 ? 'Superávit' : 'Equilibrio'}
@@ -121,7 +123,7 @@ export function DashboardPage() {
                 {pending.map((item) => (
                   <li key={item.id}>
                     <Link className="core-link" to={'/familias/' + item.familyId}>
-                      {state.families[item.familyId]?.name} · {money(item.amount)}
+                      {state.families[item.familyId]?.name} · {fmt(item.amount)}
                     </Link>
                   </li>
                 ))}

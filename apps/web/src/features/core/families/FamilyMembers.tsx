@@ -1,4 +1,5 @@
 import { Button } from '@/shared/ui'
+import { countryName } from '../currencies'
 import { addMember, changeMember, roleLabel } from './familyService'
 import type { DemoState, Family, Role, User } from '../models'
 import { OperationFeedback } from '../ui/OperationFeedback'
@@ -27,7 +28,9 @@ export function FamilyMembers({
             <li className="core-row" key={id}>
               <div>
                 <strong>{member.name}</strong>
-                <small>{roleLabel(family, id)}</small>
+                <small>
+                  {roleLabel(family, id)} · {countryName(member.country) ?? 'País sin indicar'}
+                </small>
               </div>
               {admin && id !== user.id && (
                 <div className="core-actions">
@@ -92,10 +95,10 @@ export function FamilyMembers({
                 ),
               )
               form.reset()
-            }, 'Miembro agregado.')
+            }, 'Familiar conectado.')
           }}
         >
-          <h3>Agregar miembro</h3>
+          <h3>Conectar a un familiar</h3>
           <div className="core-fields">
             <label>
               Correo electrónico
@@ -111,7 +114,7 @@ export function FamilyMembers({
           </div>
           <div>
             <Button type="submit" disabled={operation.busy}>
-              Agregar miembro
+              Conectar familiar
             </Button>
           </div>
         </form>

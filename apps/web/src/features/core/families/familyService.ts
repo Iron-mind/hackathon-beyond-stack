@@ -1,5 +1,5 @@
 import { getRecipient, requiredName, validatedEmail } from '../access/accounts'
-import { convert, maxBalance, rates, units } from '../currencies'
+import { convert, countryName, maxBalance, rates, units } from '../currencies'
 import type { Currency } from '../currencies'
 import { adjustWallet, available, balance, record } from '../ledger'
 import type { DemoState, Family, Role, Status, Withdrawal } from '../models'
@@ -13,6 +13,14 @@ export function roleLabel(family: Family, userId: string) {
     : family.members[userId] === 'provider'
       ? 'Proveedor'
       : 'Integrante'
+}
+
+export function memberCountries(state: DemoState, family: Family) {
+  const names = Object.keys(family.members).flatMap((id) => {
+    const name = countryName(state.users[id]?.country ?? null)
+    return name ? [name] : []
+  })
+  return [...new Set(names)]
 }
 
 export function membership(state: DemoState, familyId: string, userId: string) {
