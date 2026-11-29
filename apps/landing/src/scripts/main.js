@@ -5,6 +5,12 @@ import { initMap } from './features/map.js'
 import { initPhoneDemo } from './features/phone.js'
 import { initTracking } from './features/tracking.js'
 
+if (import.meta.env.DEV) {
+  const loginUrl = new URL('/login', window.location.href)
+  loginUrl.port = '5173'
+  $('#landing-login').href = loginUrl.href
+}
+
 function initThemeToggle() {
   $('#th').addEventListener('click', () => {
     const root = document.documentElement
