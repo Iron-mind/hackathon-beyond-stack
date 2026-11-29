@@ -1,0 +1,32 @@
+{
+  "name": "plata-sin-fronteras",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Prototipo de \"Plata sin fronteras\" para el Hackathon Beyond Stack.",
+  "type": "module",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "concurrently --names landing,web --prefix-colors magenta,cyan \"npm:dev:landing\" \"npm:dev:web\"",
+    "dev:landing": "npm run dev --workspace @plata/landing",
+    "dev:web": "npm run dev --workspace @plata/web",
+    "build": "npm run build --workspaces --if-present",
+    "preview:landing": "npm run preview --workspace @plata/landing",
+    "preview:web": "npm run preview --workspace @plata/web",
+    "lint": "oxlint .",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.6",
+    "concurrently": "^9.2.1",
+    "oxlint": "^1.94.0",
+    "prettier": "^3.6.2"
+  }
+}

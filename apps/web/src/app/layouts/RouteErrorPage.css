@@ -1,0 +1,32 @@
+.route-error {
+  display: grid;
+  gap: var(--psf-space-3);
+  align-content: center;
+  justify-items: start;
+  max-width: 34rem;
+  min-height: 100svh;
+  padding: var(--psf-space-6) var(--psf-space-5);
+  margin-inline: auto;
+}
+
+.route-error__code {
+  font-family: var(--psf-font-mono);
+  font-size: var(--psf-text-sm);
+  letter-spacing: 0.12em;
+  color: var(--color-primary);
+}
+
+.route-error h1 {
+  font-size: var(--psf-text-2xl);
+}
+
+.route-error__message {
+  color: var(--color-text-muted);
+}
+
+.route-error__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--psf-space-3);
+  margin-top: var(--psf-space-2);
+}

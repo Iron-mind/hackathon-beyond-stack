@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Plata sin fronteras · Prototipo</title>
+    <meta
+      name="description"
+      content="Prototipo de una plataforma para mover dinero entre fronteras con costos claros, tiempos visibles y evidencia verificable."
+    />
+    <meta name="theme-color" content="#0b6b62" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="stylesheet" href="/src/styles/main.css" />
+    <script type="module" src="/src/scripts/main.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+    <header class="site-header">
+      <div class="container site-header__inner">
+        <a class="brand" href="#inicio" aria-label="Plata sin fronteras, volver al inicio">
+          <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+            <rect width="32" height="32" rx="8" fill="currentColor" opacity="0.14" />
+            <g
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M8 12.5h13" />
+              <path d="m17 8.5 4 4-4 4" />
+              <path d="M24 19.5H11" />
+              <path d="m15 15.5-4 4 4 4" />
+            </g>
+          </svg>
+          <span class="brand__name">Plata sin fronteras</span>
+        </a>
+
+        <button
+          class="nav-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="site-nav"
+          aria-label="Abrir menú"
+        >
+          <span class="nav-toggle__bars" aria-hidden="true"></span>
+        </button>
+
+        <nav class="site-nav" id="site-nav" aria-label="Navegación principal">
+          <ul class="site-nav__list">
+            <li><a href="#problema">Problema</a></li>
+            <li><a href="#como-funciona">Cómo funciona</a></li>
+            <li><a href="#alcance">Alcance</a></li>
+            <li><a class="btn btn--primary btn--sm" href="%APP_URL%">Abrir plataforma</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="contenido">
+      <section class="hero" id="inicio" aria-labelledby="hero-title">
+        <div class="hero__glow" aria-hidden="true"></div>
+        <div class="container hero__inner">
+          <div class="hero__copy">
+            <p class="eyebrow">Hackathon Beyond Stack · Prototipo</p>
+            <h1 id="hero-title">Mover dinero entre fronteras, sin fricción innecesaria</h1>
+            <p class="hero__lead">
+              Estamos construyendo una propuesta para entender, comparar y seguir una operación
+              transfronteriza con costos claros, tiempos visibles y evidencia verificable.
+            </p>
+            <div class="hero__actions">
+              <a class="btn btn--primary" href="%APP_URL%">Explorar la plataforma</a>
+              <a class="btn btn--ghost" href="#como-funciona">Ver cómo funciona</a>
+            </div>
+            <p class="hero__note">Demostración con datos ficticios. No mueve dinero real.</p>
+          </div>
+
+          <aside class="quote-card" aria-label="Cotización ilustrativa">
+            <div class="quote-card__head">
+              <span class="badge badge--soft">Ejemplo</span>
+              <span class="quote-card__title">Cotización ilustrativa</span>
+            </div>
+            <dl class="quote-card__rows">
+              <div>
+                <dt>Envías</dt>
+                <dd>US$ 250,00</dd>
+              </div>
+              <div>
+                <dt>Recibe</dt>
+                <dd class="is-strong">MX$ 4.512,50</dd>
+              </div>
+              <div>
+                <dt>Costo estimado</dt>
+                <dd>US$ 3,75</dd>
+              </div>
+              <div>
+                <dt>Tiempo estimado</dt>
+                <dd>≈ 12 min</dd>
+              </div>
+            </dl>
+            <p class="quote-card__foot">
+              Datos ficticios. La disponibilidad depende del caso de uso que definamos.
+            </p>
+          </aside>
+        </div>
+      </section>
+
+      <section class="section section--muted" id="problema" aria-labelledby="problema-title">
+        <div class="container">
+          <div class="section__header">
+            <p class="eyebrow">Problema</p>
+            <h2 id="problema-title">Las barreras que queremos reducir</h2>
+            <p class="section__lead">
+              Antes de elegir una solución estamos investigando dónde duele el proceso
+              transfronterizo.
+            </p>
+          </div>
+
+          <ul class="grid">
+            <li class="card">
+              <h3>Costos poco claros</h3>
+              <p>Comisiones, spreads y cargos que aparecen recién al confirmar.</p>
+            </li>
+            <li class="card">
+              <h3>Tiempos inciertos</h3>
+              <p>Sin una estimación confiable de cuándo llega el dinero.</p>
+            </li>
+            <li class="card">
+              <h3>Acceso desigual</h3>
+              <p>Métodos y plataformas que no están disponibles en todos los contextos.</p>
+            </li>
+            <li class="card">
+              <h3>Poca trazabilidad</h3>
+              <p>Dificultad para demostrar qué pasó con una operación y cuándo.</p>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="section" id="como-funciona" aria-labelledby="como-funciona-title">
+        <div class="container">
+          <div class="section__header">
+            <p class="eyebrow">Flujo candidato</p>
+            <h2 id="como-funciona-title">Cómo imaginamos la experiencia</h2>
+            <p class="section__lead">
+              Un recorrido de extremo a extremo, ajustable al problema que validemos.
+            </p>
+          </div>
+
+          <ol class="steps">
+            <li class="step">
+              <span class="step__number" aria-hidden="true">1</span>
+              <h3>Describe tu necesidad</h3>
+              <p>Monto, destino y contexto de la operación.</p>
+            </li>
+            <li class="step">
+              <span class="step__number" aria-hidden="true">2</span>
+              <h3>Compara opciones</h3>
+              <p>Costo, tiempo y condiciones en un solo lugar.</p>
+            </li>
+            <li class="step">
+              <span class="step__number" aria-hidden="true">3</span>
+              <h3>Confirma la operación</h3>
+              <p>Un resumen claro antes de aceptar.</p>
+            </li>
+            <li class="step">
+              <span class="step__number" aria-hidden="true">4</span>
+              <h3>Sigue el estado</h3>
+              <p>Cada paso registrado, con evidencia verificable.</p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="section section--muted" id="alcance" aria-labelledby="alcance-title">
+        <div class="container">
+          <div class="section__header">
+            <p class="eyebrow">Alcance</p>
+            <h2 id="alcance-title">Lo que el prototipo sí y no hace</h2>
+            <p class="section__lead">
+              Preferimos un flujo acotado y demostrable antes que prometer cobertura total.
+            </p>
+          </div>
+
+          <div class="scope">
+            <div class="scope__panel">
+              <h3>Lo que buscamos demostrar</h3>
+              <ul class="scope__list scope__list--in">
+                <li>Un flujo completo de extremo a extremo.</li>
+                <li>Costos y tiempos comprensibles antes de confirmar.</li>
+                <li>Estados y errores que la persona usuaria pueda interpretar.</li>
+                <li>Registro y evidencia de la operación.</li>
+              </ul>
+            </div>
+            <div class="scope__panel">
+              <h3>Lo que dejamos fuera</h3>
+              <ul class="scope__list scope__list--out">
+                <li>Operaciones reales de dinero.</li>
+                <li>Cobertura mundial de países y monedas.</li>
+                <li>Integraciones financieras sin evaluar ni autorizar.</li>
+                <li>Automatización sin supervisión en pasos sensibles.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="explorar" aria-labelledby="explorar-title">
+        <div class="container">
+          <div class="cta">
+            <p class="eyebrow">Plataforma</p>
+            <h2 id="explorar-title">Explora el prototipo</h2>
+            <p>La base ya está lista. Recorre la plataforma y sigue el avance del proyecto.</p>
+            <div class="cta__actions">
+              <a class="btn btn--primary" href="%APP_URL%">Abrir plataforma</a>
+              <a
+                class="btn btn--ghost"
+                href="https://github.com/Iron-mind/hackathon-beyond-stack#readme"
+                target="_blank"
+                rel="noreferrer"
+                >Leer el README</a
+              >
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container site-footer__inner">
+        <div>
+          <p class="brand__name">Plata sin fronteras</p>
+          <p class="site-footer__note">
+            Proyecto en exploración para el Hackathon Beyond Stack. No procesa dinero real ni datos
+            personales.
+          </p>
+        </div>
+        <div class="site-footer__meta">
+          <p>© <span data-current-year>2026</span> Plata sin fronteras</p>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

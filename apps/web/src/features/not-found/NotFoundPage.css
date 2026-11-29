@@ -1,0 +1,36 @@
+.not-found {
+  display: grid;
+  gap: var(--psf-space-3);
+  max-width: 32rem;
+  padding-block: var(--psf-space-10);
+}
+
+.not-found__code {
+  font-family: var(--psf-font-mono);
+  font-size: var(--psf-text-sm);
+  letter-spacing: 0.12em;
+  color: var(--color-primary);
+}
+
+.not-found h1 {
+  font-size: var(--psf-text-2xl);
+}
+
+.not-found__message {
+  color: var(--color-text-muted);
+}
+
+.not-found__link {
+  justify-self: start;
+  padding: 0.7rem 1.15rem;
+  margin-top: var(--psf-space-2);
+  font-size: var(--psf-text-sm);
+  font-weight: 600;
+  color: var(--color-on-primary);
+  background: var(--color-primary);
+  border-radius: var(--psf-radius-full);
+}
+
+.not-found__link:hover {
+  background: var(--color-primary-strong);
+}

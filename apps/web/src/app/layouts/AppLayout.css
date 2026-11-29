@@ -1,0 +1,84 @@
+.shell {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  min-height: 100svh;
+}
+
+.shell__header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: color-mix(in srgb, var(--color-surface) 82%, transparent);
+  border-bottom: 1px solid var(--color-border);
+  backdrop-filter: blur(10px);
+}
+
+.shell__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--psf-space-6);
+  width: min(100% - 2.5rem, var(--psf-container));
+  min-height: 4rem;
+  margin-inline: auto;
+}
+
+.shell__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--psf-space-3);
+  font-size: var(--psf-text-base);
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+
+.shell__mark {
+  display: grid;
+  place-items: center;
+  width: 1.875rem;
+  height: 1.875rem;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--color-on-primary);
+  background: var(--color-primary);
+  border-radius: var(--psf-radius-sm);
+}
+
+.shell__nav {
+  display: flex;
+  gap: var(--psf-space-1);
+}
+
+.shell__nav a {
+  padding: 0.45rem 0.8rem;
+  font-size: var(--psf-text-sm);
+  font-weight: 550;
+  color: var(--color-text-muted);
+  border-radius: var(--psf-radius-full);
+}
+
+.shell__nav a:hover {
+  color: var(--color-text);
+  background: var(--color-surface-muted);
+}
+
+.shell__nav a.is-active {
+  color: var(--color-primary);
+  background: var(--color-primary-soft);
+}
+
+.shell__main {
+  width: min(100% - 2.5rem, var(--psf-container));
+  padding-block: clamp(2rem, 5vw, 3.5rem);
+  margin-inline: auto;
+}
+
+.shell__footer {
+  width: min(100% - 2.5rem, var(--psf-container));
+  padding-block: var(--psf-space-5);
+  margin-inline: auto;
+  font-size: var(--psf-text-sm);
+  color: var(--color-text-muted);
+  border-top: 1px solid var(--color-border);
+}

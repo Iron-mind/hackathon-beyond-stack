@@ -2,7 +2,7 @@
 
 Repositorio base para desarrollar nuestra propuesta al reto **Plata sin fronteras** del Hackathon Beyond Stack.
 
-> Estado del proyecto: **idea en exploracion**. El concepto, alcance y solucion tecnica aun no estan definidos.
+> Estado del proyecto: **idea en exploracion con scaffold tecnico inicial**. El concepto, el alcance y la solucion tecnica aun no estan definidos.
 
 ## Reto
 
@@ -23,6 +23,27 @@ El objetivo final debe convertirse en una propuesta concreta al validar:
 - Que barrera geografica, financiera o tecnologica existe hoy.
 - Como sera la propuesta de valor frente a alternativas existentes.
 - Que puede construirse y demostrarse durante el hackathon.
+
+## Estructura del repositorio
+
+El repositorio es un monorepo con npm workspaces:
+
+```text
+.
+├─ apps/
+│  ├─ landing/          # Sitio publico: HTML + CSS + JS (Vite)
+│  └─ web/              # Plataforma web: React + TypeScript (Vite)
+├─ packages/
+│  └─ design-tokens/    # Tokens de diseno compartidos (variables CSS)
+├─ AGENTS.md            # Convenciones para agentes de IA y para el equipo
+├─ package.json         # Scripts raiz y workspaces
+└─ README.md
+```
+
+La landing presenta la propuesta y enlaza a la plataforma. La plataforma contiene el flujo del
+producto y se organiza por features (`src/features`), con codigo reutilizable en `src/shared`.
+
+Las reglas de arquitectura, capas y estilo estan en [AGENTS.md](./AGENTS.md).
 
 ## Estado de la idea
 
@@ -150,23 +171,44 @@ Antes de implementar, se debe decidir:
 
 ## Tecnologias
 
-Pendiente de definicion segun:
+| Capa       | Eleccion                                                  | Motivo                                        |
+| ---------- | --------------------------------------------------------- | --------------------------------------------- |
+| Landing    | HTML + CSS + JavaScript, servida con Vite                 | Sitio publico liviano y facil de desplegar    |
+| Plataforma | React 19 + TypeScript + Vite                              | Componentes, tipado estricto y recarga rapida |
+| Ruteo      | React Router                                              | Rutas declarativas y manejo de errores        |
+| Estilos    | CSS con variables compartidas en `packages/design-tokens` | Consistencia visual sin dependencias extra    |
+| Calidad    | Oxlint + Prettier                                         | Lint y formato homogeneos                     |
 
-- El flujo elegido.
-- Los criterios del reto.
-- Las integraciones disponibles.
-- El equipo y su experiencia.
-- El tiempo de desarrollo.
-
+La eleccion de backend, persistencia e integraciones sigue pendiente y depende del flujo elegido.
 No se debe seleccionar una tecnologia solo por popularidad o complejidad.
 
 ## Configuracion local
 
-Todavia no hay una aplicacion implementada. Esta seccion se completara cuando exista el primer prototipo.
+Requisitos: Node.js 22.12 o superior y npm.
 
-```text
-# Comandos pendientes
+```bash
+npm install       # instala las dependencias de todos los workspaces
+npm run dev       # landing en http://localhost:5174 y plataforma en http://localhost:5173
 ```
+
+Tambien se pueden iniciar por separado:
+
+```bash
+npm run dev:landing
+npm run dev:web
+```
+
+Otros comandos utiles:
+
+```bash
+npm run build        # build de produccion de todos los workspaces
+npm run lint         # oxlint sobre todo el repositorio
+npm run typecheck    # verificacion de tipos de la plataforma
+npm run format       # formatea con prettier
+```
+
+Cada aplicacion lee su configuracion desde su propio `.env.local` (ignorado por git). Usa los
+archivos `.env.example` de `apps/landing` y `apps/web` como plantilla.
 
 ## Validacion
 
@@ -195,14 +237,14 @@ Solo debe medirse informacion relevante para la propuesta.
 
 ## Riesgos
 
-| Riesgo | Impacto | Mitigacion inicial |
-|---|---|---|
-| Alcance demasiado amplio | Impide entregar un prototipo util | Elegir un caso de uso unico |
-| Integracion real compleja | Bloquea el desarrollo | Empezar con un mock seguro y documentado |
-| Manejo de datos personales | Riesgo de privacidad | Minimizar datos y usar ejemplos ficticios |
-| Suposiciones no validadas | Construir una solucion irrelevante | Entrevistar o consultar usuarios antes de implementar |
-| Cumplimiento insuficiente | Riesgo legal y de confianza | Limitar el alcance y documentar responsabilidades |
-| Experiencia poco clara | Baja adopcion | Priorizar el flujo principal y probarlo |
+| Riesgo                     | Impacto                            | Mitigacion inicial                                    |
+| -------------------------- | ---------------------------------- | ----------------------------------------------------- |
+| Alcance demasiado amplio   | Impide entregar un prototipo util  | Elegir un caso de uso unico                           |
+| Integracion real compleja  | Bloquea el desarrollo              | Empezar con un mock seguro y documentado              |
+| Manejo de datos personales | Riesgo de privacidad               | Minimizar datos y usar ejemplos ficticios             |
+| Suposiciones no validadas  | Construir una solucion irrelevante | Entrevistar o consultar usuarios antes de implementar |
+| Cumplimiento insuficiente  | Riesgo legal y de confianza        | Limitar el alcance y documentar responsabilidades     |
+| Experiencia poco clara     | Baja adopcion                      | Priorizar el flujo principal y probarlo               |
 
 ## Entregables del hackathon
 

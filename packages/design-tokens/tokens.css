@@ -1,0 +1,117 @@
+/*
+ * Tokens de diseño compartidos por la landing y la plataforma web.
+ * Fuente única de verdad para color, tipografía, espaciado y radios.
+ * Consumir los tokens semánticos (--color-*, --psf-text-*) en los componentes;
+ * la paleta (--psf-*) es solo para definir esos alias.
+ */
+:root {
+  /* Paleta */
+  --psf-teal-50: #effaf7;
+  --psf-teal-100: #d3f2ea;
+  --psf-teal-300: #7fd8c6;
+  --psf-teal-400: #2dd4bf;
+  --psf-teal-500: #12a594;
+  --psf-teal-600: #0e8478;
+  --psf-teal-700: #0b6b62;
+  --psf-teal-900: #063c37;
+
+  --psf-slate-50: #f7f9fb;
+  --psf-slate-100: #eef2f6;
+  --psf-slate-200: #dde5ee;
+  --psf-slate-400: #94a3b8;
+  --psf-slate-500: #64748b;
+  --psf-slate-700: #334155;
+  --psf-slate-900: #0f172a;
+  --psf-slate-950: #080d18;
+
+  --psf-amber-300: #fcd34d;
+  --psf-amber-500: #f59e0b;
+  --psf-green-600: #15803d;
+  --psf-red-600: #b91c1c;
+  --psf-white: #ffffff;
+
+  /* Tipografía */
+  --psf-font-sans:
+    ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --psf-font-mono: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
+
+  --psf-text-xs: 0.75rem;
+  --psf-text-sm: 0.875rem;
+  --psf-text-base: 1rem;
+  --psf-text-lg: 1.125rem;
+  --psf-text-xl: 1.375rem;
+  --psf-text-2xl: clamp(1.5rem, 1.2rem + 1.2vw, 2rem);
+  --psf-text-3xl: clamp(2rem, 1.5rem + 2.2vw, 3rem);
+  --psf-text-4xl: clamp(2.5rem, 1.8rem + 3vw, 4rem);
+
+  --psf-leading-tight: 1.15;
+  --psf-leading-normal: 1.6;
+
+  /* Espaciado (escala de 4px) */
+  --psf-space-1: 0.25rem;
+  --psf-space-2: 0.5rem;
+  --psf-space-3: 0.75rem;
+  --psf-space-4: 1rem;
+  --psf-space-5: 1.25rem;
+  --psf-space-6: 1.5rem;
+  --psf-space-8: 2rem;
+  --psf-space-10: 2.5rem;
+  --psf-space-12: 3rem;
+  --psf-space-16: 4rem;
+  --psf-space-20: 5rem;
+  --psf-space-24: 6rem;
+
+  /* Radios */
+  --psf-radius-sm: 0.5rem;
+  --psf-radius-md: 0.875rem;
+  --psf-radius-lg: 1.25rem;
+  --psf-radius-full: 999px;
+
+  /* Sombras */
+  --psf-shadow-sm: 0 1px 2px rgb(15 23 42 / 0.06), 0 1px 3px rgb(15 23 42 / 0.08);
+  --psf-shadow-md: 0 12px 24px -12px rgb(15 23 42 / 0.25);
+  --psf-shadow-lg: 0 32px 64px -32px rgb(15 23 42 / 0.35);
+
+  /* Layout */
+  --psf-container: 72rem;
+  --psf-header-height: 4.5rem;
+
+  /* Tokens semánticos: tema claro */
+  --color-bg: var(--psf-slate-50);
+  --color-surface: var(--psf-white);
+  --color-surface-muted: var(--psf-slate-100);
+  --color-text: var(--psf-slate-900);
+  --color-text-muted: var(--psf-slate-500);
+  --color-border: var(--psf-slate-200);
+  --color-primary: var(--psf-teal-700);
+  --color-primary-strong: var(--psf-teal-900);
+  --color-primary-soft: var(--psf-teal-100);
+  --color-on-primary: var(--psf-white);
+  --color-accent: var(--psf-amber-500);
+  --color-focus: var(--psf-teal-600);
+  --color-success: var(--psf-green-600);
+  --color-danger: var(--psf-red-600);
+
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-bg: var(--psf-slate-950);
+    --color-surface: #101a2b;
+    --color-surface-muted: #16213a;
+    --color-text: #e8eef7;
+    --color-text-muted: var(--psf-slate-400);
+    --color-border: #243049;
+    --color-primary: var(--psf-teal-400);
+    --color-primary-strong: var(--psf-teal-300);
+    --color-primary-soft: rgb(45 212 191 / 0.14);
+    --color-on-primary: #04231f;
+    --color-accent: var(--psf-amber-300);
+    --color-focus: var(--psf-teal-300);
+    --color-success: #4ade80;
+    --color-danger: #f87171;
+
+    color-scheme: dark;
+  }
+}
