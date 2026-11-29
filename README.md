@@ -221,10 +221,19 @@ El build de despliegue unifica ambas aplicaciones en un solo directorio:
 - `https://<dominio>/` → landing.
 - `https://<dominio>/home/...` → plataforma React, con fallback de SPA.
 
+El proyecto de Firebase ya esta vinculado en `.firebaserc` (`irovak`, sitio por defecto
+`https://irovak.web.app`). Requiere `firebase-tools` instalado y una sesion iniciada
+(`firebase login`).
+
 ```bash
-npm run build:deploy                 # compila ambas apps y ensambla dist/
-npx firebase-tools use --add         # una vez: elige el proyecto de Firebase
-npx firebase-tools deploy --only hosting
+npm run build:deploy       # compila ambas apps y ensambla dist/
+firebase deploy --only hosting
+```
+
+O en un solo paso:
+
+```bash
+npm run deploy             # build:deploy + firebase deploy --only hosting
 ```
 
 `build:deploy` compila la landing, compila la plataforma con `base=/home/` y copia ambos builds

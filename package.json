@@ -19,6 +19,7 @@
     "build:deploy": "npm run build:landing && npm run build:web:deploy && node scripts/assemble-deploy.mjs",
     "build:landing": "npm run build --workspace @plata/landing",
     "build:web:deploy": "npm run build:deploy --workspace @plata/web",
+    "deploy": "npm run build:deploy && firebase deploy --only hosting",
     "preview:landing": "npm run preview --workspace @plata/landing",
     "preview:web": "npm run preview --workspace @plata/web",
     "lint": "oxlint .",

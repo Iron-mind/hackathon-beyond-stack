@@ -72,6 +72,7 @@ Ejecuta todo desde la raíz del repositorio. Requiere Node.js >= 22.12.
 | `npm run dev:web`      | Solo la plataforma                                                     |
 | `npm run build`        | Build de producción de todos los workspaces                            |
 | `npm run build:deploy` | Build unificado para Firebase: landing en `/` y plataforma en `/home/` |
+| `npm run deploy`       | `build:deploy` + `firebase deploy --only hosting` (proyecto `irovak`)  |
 | `npm run lint`         | Oxlint sobre todo el repositorio                                       |
 | `npm run typecheck`    | Verificación de tipos de la plataforma                                 |
 | `npm run format`       | Formatea con Prettier                                                  |
@@ -85,6 +86,7 @@ Ejecuta todo desde la raíz del repositorio. Requiere Node.js >= 22.12.
 - `npm run build:deploy` ensambla ambos builds en `dist/` y `firebase.json` aplica el fallback de
   SPA. Si cambia la ruta de la plataforma, actualiza `vite.config.ts`, `firebase.json` y
   `scripts/assemble-deploy.mjs` juntos.
+- `.firebaserc` vincula el repositorio con el proyecto `irovak` (sitio `irovak.web.app`).
 
 ## Convenciones de código
 
