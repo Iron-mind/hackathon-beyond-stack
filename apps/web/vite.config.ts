@@ -3,7 +3,8 @@ import { fileURLToPath, URL } from 'node:url'
 import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
 
-export default defineConfig({
+export default defineConfig(({ mode }) => ({
+  base: mode === 'deploy' ? '/home/' : '/',
   plugins: [react()],
   resolve: {
     alias: {
@@ -12,4 +13,4 @@ export default defineConfig({
   },
   server: { port: 5173 },
   preview: { port: 4173 },
-})
+}))

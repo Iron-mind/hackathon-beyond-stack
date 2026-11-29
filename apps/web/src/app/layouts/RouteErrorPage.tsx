@@ -18,7 +18,7 @@ export function RouteErrorPage() {
       <p className="route-error__message">{message}</p>
       <div className="route-error__actions">
         <Button onClick={() => window.location.reload()}>Recargar</Button>
-        <ButtonLink variant="secondary" href="/">
+        <ButtonLink variant="secondary" href={import.meta.env.BASE_URL}>
           Volver al inicio
         </ButtonLink>
       </div>

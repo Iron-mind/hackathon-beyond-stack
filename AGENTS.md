@@ -18,6 +18,9 @@ Guía para agentes de IA y personas que trabajen en este repositorio.
 │  └─ web/               # Plataforma: React 19 + TypeScript + Vite
 ├─ packages/
 │  └─ design-tokens/     # Tokens de diseño de la plataforma (CSS custom properties)
+├─ scripts/
+│  └─ assemble-deploy.mjs # Ensambla landing + plataforma en dist/ para Firebase
+├─ firebase.json         # Hosting: landing en / y plataforma en /home/
 ├─ AGENTS.md
 ├─ README.md
 └─ package.json          # Workspaces npm y scripts raíz
@@ -68,10 +71,20 @@ Ejecuta todo desde la raíz del repositorio. Requiere Node.js >= 22.12.
 | `npm run dev:landing`  | Solo la landing                                                        |
 | `npm run dev:web`      | Solo la plataforma                                                     |
 | `npm run build`        | Build de producción de todos los workspaces                            |
+| `npm run build:deploy` | Build unificado para Firebase: landing en `/` y plataforma en `/home/` |
 | `npm run lint`         | Oxlint sobre todo el repositorio                                       |
 | `npm run typecheck`    | Verificación de tipos de la plataforma                                 |
 | `npm run format`       | Formatea con Prettier                                                  |
 | `npm run format:check` | Verifica el formato sin escribir                                       |
+
+### Rutas de despliegue
+
+- `/` → landing (`apps/landing`).
+- `/home/**` → plataforma (`apps/web`), con `base=/home/` y `basename` de React Router tomado de
+  `import.meta.env.BASE_URL`.
+- `npm run build:deploy` ensambla ambos builds en `dist/` y `firebase.json` aplica el fallback de
+  SPA. Si cambia la ruta de la plataforma, actualiza `vite.config.ts`, `firebase.json` y
+  `scripts/assemble-deploy.mjs` juntos.
 
 ## Convenciones de código
 

@@ -35,6 +35,9 @@ El repositorio es un monorepo con npm workspaces:
 │  └─ web/              # Plataforma web: React + TypeScript (Vite)
 ├─ packages/
 │  └─ design-tokens/    # Tokens de diseno de la plataforma (variables CSS)
+├─ scripts/
+│  └─ assemble-deploy.mjs # Une ambos builds en dist/ para Firebase
+├─ firebase.json        # Hosting: landing en / y plataforma en /home/
 ├─ AGENTS.md            # Convenciones para agentes de IA y para el equipo
 ├─ package.json         # Scripts raiz y workspaces
 └─ README.md
@@ -210,6 +213,26 @@ npm run format       # formatea con prettier
 
 La plataforma lee su configuracion desde `apps/web/.env.local` (ignorado por git); usa
 `apps/web/.env.example` como plantilla. La landing no necesita variables de entorno.
+
+## Despliegue en Firebase Hosting
+
+El build de despliegue unifica ambas aplicaciones en un solo directorio:
+
+- `https://<dominio>/` → landing.
+- `https://<dominio>/home/...` → plataforma React, con fallback de SPA.
+
+```bash
+npm run build:deploy                 # compila ambas apps y ensambla dist/
+npx firebase-tools use --add         # una vez: elige el proyecto de Firebase
+npx firebase-tools deploy --only hosting
+```
+
+`build:deploy` compila la landing, compila la plataforma con `base=/home/` y copia ambos builds
+en `dist/`. `firebase.json` publica `dist/` y reescribe `/home/**` a `/home/index.html`, por lo
+que las rutas internas de React Router funcionan al recargar la pagina.
+
+En local cada app conserva su puerto (landing 5174, plataforma 5173) y el ruteo de la plataforma
+funciona igual porque su `basename` sale de `import.meta.env.BASE_URL`.
 
 ## Validacion
 
