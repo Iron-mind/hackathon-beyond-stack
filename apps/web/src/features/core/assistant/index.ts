@@ -1,0 +1,1 @@
+export { IrovakAssistant } from './IrovakAssistant'
