@@ -72,3 +72,11 @@ export function playTransferReceived() {
   tone(ctx, 880, 0.12, 0.4, 0.22)
   tone(ctx, 1318.5, 0.24, 0.7, 0.2)
 }
+
+/** Dos notas suaves descendentes. Suena al enviar dinero. */
+export function playTransferSent() {
+  const ctx = audio()
+  if (!ctx) return
+  tone(ctx, 988, 0, 0.25, 0.18)
+  tone(ctx, 784, 0.1, 0.4, 0.18)
+}
