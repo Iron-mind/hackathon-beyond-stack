@@ -7,6 +7,8 @@ Guía para agentes de IA y personas que trabajen en este repositorio.
 - Proyecto: **Plata sin fronteras**, propuesta para el Hackathon Beyond Stack. La landing usa la
   identidad **IROVAK (Family Care AI)** de la demo.
 - Estado: prototipo en exploración. El problema, el usuario y el alcance se definen en [README.md](./README.md).
+- El alcance funcional del core (auth simulada, billeteras, familias, planificación) está en
+  [apps/docs/core-specs.md](./apps/docs/core-specs.md); respétalo antes de implementar features.
 - Antes de implementar producto, lee el README. Si una funcionalidad no responde a un problema
   definido ahí, no la agregues: primero documenta la decisión.
 
