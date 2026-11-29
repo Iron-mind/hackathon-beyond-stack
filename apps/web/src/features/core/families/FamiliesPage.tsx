@@ -1,10 +1,10 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router'
 import { Button } from '@/shared/ui'
+import { money } from '../currencies'
 import { FamilyForm } from './FamilyForm'
-import { memberCountries, roleLabel, saveFamily } from './familyService'
+import { roleLabel, saveFamily } from './familyService'
 import { available } from '../ledger'
-import { useMoney } from '../privacy'
 import { Modal } from '../ui/Modal'
 import { OperationFeedback } from '../ui/OperationFeedback'
 import { activeUser, act, useDemo } from '../store'
@@ -12,7 +12,6 @@ import { useOperation } from '../ui/useOperation'
 
 export function FamiliesPage() {
   const { state } = useDemo()
-  const fmt = useMoney()
   const user = activeUser(state)!
   const [creating, setCreating] = useState(false)
   const navigate = useNavigate()
@@ -23,18 +22,14 @@ export function FamiliesPage() {
       <header className="core-row core-heading">
         <div>
           <h1>Familias</h1>
-          <p>
-            Conecta con tu familia sin fronteras: consulta los fondos compartidos y organiza los
-            aportes.
-          </p>
+          <p>Consulta tus fondos compartidos y organiza los aportes en familia.</p>
         </div>
-        <Button onClick={() => setCreating(true)}>Conectar a mi familia</Button>
+        <Button onClick={() => setCreating(true)}>Nueva familia</Button>
       </header>
       {families.length ? (
         <div className="core-grid core-grid--split">
           {families.map((family) => {
             const roles = Object.values(family.members)
-            const countries = memberCountries(state, family)
             const pending = state.withdrawals.filter(
               (item) =>
                 item.familyId === family.id &&
@@ -50,12 +45,11 @@ export function FamiliesPage() {
                 {family.description && <p>{family.description}</p>}
                 <div>
                   <p>Saldo compartido</p>
-                  <strong className="core-figure">{fmt(family.balance)}</strong>
+                  <strong className="core-figure">{money(family.balance)}</strong>
                 </div>
                 {family.balance !== available(state, family) && (
-                  <p>Disponible · {fmt(available(state, family))}</p>
+                  <p>Disponible · {money(available(state, family))}</p>
                 )}
-                {countries.length > 0 && <p>Desde {countries.join(' · ')}</p>}
                 <p>
                   {roles.filter((role) => role === 'provider').length} proveedores ·{' '}
                   {roles.filter((role) => role === 'member').length} integrantes
@@ -76,15 +70,11 @@ export function FamiliesPage() {
         </div>
       ) : (
         <p className="core-empty">
-          Aún no estás conectado con tu familia. Conéctala para compartir fondos sin fronteras.
+          Aún no perteneces a una familia. Puedes crear un círculo para empezar.
         </p>
       )}
       {creating && (
-        <Modal
-          title="Conectar a mi familia"
-          onClose={() => setCreating(false)}
-          busy={operation.busy}
-        >
+        <Modal title="Nueva familia" onClose={() => setCreating(false)} busy={operation.busy}>
           <FamilyForm
             busy={operation.busy}
             onSave={(name, description) =>
@@ -93,7 +83,7 @@ export function FamiliesPage() {
                   saveFamily(draft, actor.id, name, description, now),
                 )
                 navigate('/familias/' + id)
-              }, 'Familia conectada.')
+              }, 'Familia creada.')
             }
           />
           <OperationFeedback operation={operation} />

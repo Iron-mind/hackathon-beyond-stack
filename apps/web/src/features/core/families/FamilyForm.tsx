@@ -29,7 +29,7 @@ export function FamilyForm({
       </label>
       <div>
         <Button type="submit" disabled={busy}>
-          {family ? 'Guardar cambios' : 'Conectar a mi familia'}
+          {family ? 'Guardar cambios' : 'Crear familia'}
         </Button>
       </div>
     </form>

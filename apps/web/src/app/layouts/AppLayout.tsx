@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react'
 import { Navigate, NavLink, Outlet, useLocation } from 'react-router'
 
-import { AccountMenu, activeUser, CountryPrompt, useDemo, useMoneySounds } from '@/features/core'
+import { AccountMenu, activeUser, CountryPrompt, useDemo } from '@/features/core'
 
 import './AppLayout.css'
 
@@ -20,7 +20,6 @@ const navigation = [
 export function AppLayout() {
   const { state, warning, loading } = useDemo()
   const user = activeUser(state)
-  useMoneySounds(state, user?.id)
   const { pathname } = useLocation()
   const main = useRef<HTMLElement>(null)
   const more = useRef<HTMLDetailsElement>(null)
