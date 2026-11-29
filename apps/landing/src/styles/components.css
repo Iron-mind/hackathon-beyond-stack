@@ -14,7 +14,7 @@ button {
 
 button:hover {
   transform: translateY(-2px);
-  box-shadow: 0 8px 22px rgb(22 216 193 / 0.35);
+  box-shadow: 0 8px 22px rgb(10 25 47 / 0.18);
 }
 
 button.g {
@@ -42,7 +42,7 @@ button.g {
 .wm em {
   font-style: normal;
   color: transparent;
-  background: linear-gradient(90deg, #16d8c1, #8a68ff);
+  background: linear-gradient(90deg, var(--grad-start), var(--grad-end));
   -webkit-background-clip: text;
   background-clip: text;
 }
@@ -62,7 +62,7 @@ button.g {
 .dot {
   width: 8px;
   height: 8px;
-  background: var(--aq);
+  background: var(--vi);
   border-radius: 50%;
   animation: pu 1.6s infinite;
 }
@@ -73,11 +73,11 @@ button.g {
 
 @keyframes pu {
   0% {
-    box-shadow: 0 0 0 0 rgb(22 216 193 / 0.6);
+    box-shadow: 0 0 0 0 rgb(37 99 235 / 0.55);
   }
 
   50% {
-    box-shadow: 0 0 0 7px rgb(22 216 193 / 0);
+    box-shadow: 0 0 0 7px rgb(37 99 235 / 0);
     opacity: 0.6;
   }
 }
@@ -89,7 +89,7 @@ button.g {
 
 .hero h1 span {
   color: transparent;
-  background: linear-gradient(90deg, var(--aq), var(--vi));
+  background: linear-gradient(90deg, var(--grad-start), var(--grad-end));
   -webkit-background-clip: text;
   background-clip: text;
 }
@@ -287,7 +287,7 @@ select {
 }
 
 .tl li.a i {
-  border-color: var(--aq);
+  border-color: var(--vi);
   animation: pu 1.4s infinite;
 }
 
@@ -301,7 +301,7 @@ select {
 
 .pb div {
   height: 100%;
-  background: linear-gradient(90deg, var(--aq), var(--vi));
+  background: linear-gradient(90deg, var(--grad-start), var(--grad-end));
   transition: width 0.8s;
 }
 
@@ -339,9 +339,42 @@ select {
 
 .ol {
   fill: none;
-  stroke: #16d8c1;
+  stroke: var(--vi);
   stroke-width: 1.2;
   opacity: 0.55;
+}
+
+.corridor {
+  fill: none;
+  stroke: var(--vi);
+  stroke-width: 2;
+  stroke-dasharray: 5 7;
+  opacity: 0.8;
+}
+
+.trail {
+  fill: var(--tertiary);
+  stroke: var(--vi);
+  stroke-width: 1.5;
+}
+
+.city {
+  fill: var(--vi);
+}
+
+.city--origin {
+  fill: var(--tertiary);
+  stroke: var(--tx);
+  stroke-width: 2;
+}
+
+.pulse {
+  fill: none;
+  stroke: var(--vi);
+}
+
+.land-dot {
+  fill: var(--vi);
 }
 
 .ct {
@@ -372,7 +405,7 @@ select {
   width: 330px;
   height: 330px;
   content: '';
-  background: radial-gradient(circle, rgb(138 104 255 / 0.45), transparent 65%);
+  background: radial-gradient(circle, rgb(37 99 235 / 0.4), transparent 65%);
   border-radius: 50%;
   filter: blur(10px);
 }
@@ -384,13 +417,13 @@ select {
   width: 272px;
   height: 556px;
   overflow: hidden;
-  color: #f5f6ff;
-  background: #0b102b;
-  border: 9px solid #20275a;
+  color: var(--neutral);
+  background: var(--primary);
+  border: 9px solid #1e2f50;
   border-radius: 44px;
   box-shadow:
-    0 30px 70px rgb(11 16 43 / 0.5),
-    inset 0 0 0 2px #3a4291;
+    0 30px 70px rgb(10 25 47 / 0.5),
+    inset 0 0 0 2px #2e4470;
   animation: fl 6s ease-in-out infinite;
 }
 
@@ -419,7 +452,7 @@ select {
   gap: 8px;
   align-items: center;
   padding: 26px 14px 10px;
-  border-bottom: 1px solid #262e5f;
+  border-bottom: 1px solid #22314d;
 }
 
 .pa b {
@@ -428,7 +461,7 @@ select {
 
 .pa small {
   font-size: 11px;
-  color: #a5abd2;
+  color: var(--muted-dark);
 }
 
 #pm {
@@ -446,22 +479,22 @@ select {
   max-width: 86%;
   padding: 8px 11px;
   font: 12px/1.4 var(--font-body);
-  background: #1c2350;
+  background: #16243d;
   border-radius: 14px;
   animation: in 0.35s;
 }
 
 .pb2.u {
   align-self: flex-end;
-  color: #0b102b;
-  background: #16d8c1;
+  color: var(--primary);
+  background: var(--tertiary);
 }
 
 .pc {
   padding: 10px;
   font-size: 12px;
-  background: #131a3e;
-  border: 1px solid #3a4291;
+  background: var(--primary-800);
+  border: 1px solid #2a3d5f;
   border-radius: 14px;
   animation: in 0.35s;
 }
@@ -470,29 +503,29 @@ select {
   padding: 6px;
   margin-top: 8px;
   font-weight: 600;
-  color: #0b102b;
+  color: var(--primary);
   text-align: center;
-  background: #16d8c1;
+  background: var(--tertiary);
   border-radius: 9px;
 }
 
 .pc small {
   display: block;
-  color: #a5abd2;
+  color: var(--muted-dark);
 }
 
 .pp {
   height: 6px;
   margin-top: 8px;
   overflow: hidden;
-  background: #262e5f;
+  background: #22314d;
   border-radius: 6px;
 }
 
 .pp div {
   width: 0;
   height: 100%;
-  background: linear-gradient(90deg, #16d8c1, #8a68ff);
+  background: linear-gradient(90deg, var(--tertiary), var(--secondary));
   transition: width 2.5s;
 }
 
@@ -500,8 +533,8 @@ select {
   padding: 9px 12px;
   margin: 10px;
   font-size: 12px;
-  color: #a5abd2;
-  border: 1px solid #262e5f;
+  color: var(--muted-dark);
+  border: 1px solid #22314d;
   border-radius: 20px;
 }
 
@@ -545,22 +578,30 @@ select {
 }
 
 .bd {
-  color: #f5f6ff;
-  background: #0b102b;
+  color: var(--neutral);
+  background: var(--primary);
 }
 
 .bl {
-  color: #0b102b;
-  background: #f5f6ff;
+  color: var(--primary);
+  background: var(--neutral);
 }
 
 .bt .wm {
   font-size: 26px;
 }
 
+.bd .wm em {
+  background: linear-gradient(90deg, var(--tertiary), var(--blue-400));
+}
+
+.bl .wm em {
+  background: linear-gradient(90deg, var(--secondary), var(--primary));
+}
+
 .bt__meta {
   font-size: 13px;
-  color: #a5abd2;
+  color: var(--muted-dark);
 }
 
 .bt__cap {
@@ -588,9 +629,10 @@ select {
   place-items: center;
   width: 96px;
   height: 96px;
-  background: #0b102b;
+  color: var(--neutral);
+  background: var(--primary);
   border-radius: 26px;
-  box-shadow: 0 14px 30px rgb(11 16 43 / 0.35);
+  box-shadow: 0 14px 30px rgb(10 25 47 / 0.35);
 }
 
 .sy {
@@ -598,11 +640,11 @@ select {
   grid-template-columns: repeat(5, 1fr);
   gap: 8px;
   width: 100%;
-  color: #16d8c1;
+  color: #3b82f6;
 }
 
 .sy div:nth-child(2n) {
-  color: #8a68ff;
+  color: var(--tertiary);
 }
 
 .sy svg {
@@ -618,12 +660,12 @@ select {
 .sy span {
   display: block;
   font-size: 11px;
-  color: #a5abd2;
+  color: var(--muted-dark);
 }
 
 .sw {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(4, 1fr);
   width: 100%;
   overflow: hidden;
   border-radius: 12px;
@@ -638,27 +680,25 @@ select {
   font-style: normal;
 }
 
-.sw--ink {
-  color: #f5f6ff;
-  background: #0b102b;
+.sw--primary {
+  color: var(--neutral);
+  background: var(--primary);
 }
 
-.sw--aqua {
-  background: #16d8c1;
-}
-
-.sw--violet {
+.sw--secondary {
   color: #fff;
-  background: #8a68ff;
+  background: var(--secondary);
 }
 
-.sw--teal {
-  background: #22bca8;
+.sw--tertiary {
+  color: var(--primary);
+  background: var(--tertiary);
 }
 
-.sw--paper {
-  background: #fff;
-  border: 1px solid #dcdff4;
+.sw--neutral {
+  color: var(--primary);
+  background: var(--neutral);
+  border: 1px solid var(--ln);
 }
 
 @keyframes in {

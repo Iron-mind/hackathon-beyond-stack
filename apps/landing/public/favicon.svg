@@ -1,11 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-label="IROVAK">
-  <rect width="48" height="48" rx="12" fill="#0B102B" />
+  <rect width="48" height="48" rx="12" fill="#0A192F" />
   <circle
     cx="24"
     cy="24"
     r="17"
     fill="none"
-    stroke="#8A68FF"
+    stroke="#2563EB"
     stroke-width="2.5"
     stroke-linecap="round"
     stroke-dasharray="88 19"
@@ -13,14 +13,14 @@
   />
   <path
     d="M17 12v24M17 24c7 0 10-6 15-11M17 24c7 0 10 6 15 11"
-    stroke="#16D8C1"
+    stroke="#CEF324"
     stroke-width="4.4"
     stroke-linecap="round"
     fill="none"
   />
   <path
     d="M34 6.5l1.7 3.8 3.8 1.7-3.8 1.7L34 17.5l-1.7-3.8-3.8-1.7 3.8-1.7z"
-    fill="#8A68FF"
+    fill="#F4F4F6"
   />
-  <circle cx="34" cy="36" r="3.2" fill="#16D8C1" />
+  <circle cx="34" cy="36" r="3.2" fill="#2563EB" />
 </svg>

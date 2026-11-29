@@ -60,7 +60,7 @@ a:focus-visible {
   text-decoration: none;
   background: var(--aq);
   border-radius: 10px;
-  box-shadow: 0 8px 22px rgb(22 216 193 / 0.35);
+  box-shadow: 0 8px 22px rgb(10 25 47 / 0.2);
 }
 
 .skip-link:focus-visible {

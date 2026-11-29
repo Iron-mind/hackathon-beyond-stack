@@ -69,7 +69,7 @@ function renderMarquee() {
 function renderMap() {
   const landPath = [SOUTH_AMERICA, CENTRAL_AMERICA, BAJA_CALIFORNIA].map(toPath).join('')
 
-  let markup = `<defs><pattern id="dots" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="3.5" cy="3.5" r="1.5" fill="#22BCA8"/></pattern><clipPath id="land"><path d="${landPath}"/></clipPath></defs>`
+  let markup = `<defs><pattern id="dots" width="7" height="7" patternUnits="userSpaceOnUse"><circle class="land-dot" cx="3.5" cy="3.5" r="1.5"/></pattern><clipPath id="land"><path d="${landPath}"/></clipPath></defs>`
 
   ;[-105, -90, -75, -60, -45].forEach((longitude) => {
     markup += `<path class="gr" d="M${projectX(longitude)} 0V580"/>`
@@ -79,7 +79,7 @@ function renderMap() {
     markup += `<path class="gr" d="M0 ${projectY(latitude)}H540"${latitude ? '' : ' stroke-dasharray="5 5"'}/>`
   })
 
-  markup += `<text class="mt" x="8" y="${projectY(0) - 6}">0° ECUADOR</text><rect width="540" height="580" fill="url(#dots)" clip-path="url(#land)" opacity=".85"/><path class="ol" d="${landPath}"/><text class="mt" x="14" y="562">CORREDORES EN SANDBOX</text>`
+  markup += `<text class="mt" x="8" y="${projectY(0) - 6}">0° ECUADOR</text><rect width="540" height="580" fill="url(#dots)" clip-path="url(#land)" opacity=".45"/><path class="ol" d="${landPath}"/><text class="mt" x="14" y="562">CORREDORES EN SANDBOX</text>`
 
   const cities = CITIES.map(([name, longitude, latitude, anchor]) => [
     name,
@@ -95,14 +95,14 @@ function renderMap() {
     const distance = Math.hypot(dx, dy)
     const path = `M${origin[1].toFixed(1)} ${origin[2].toFixed(1)}Q${((origin[1] + city[1]) / 2).toFixed(1)} ${((origin[2] + city[2]) / 2 - distance * 0.3).toFixed(1)} ${city[1].toFixed(1)} ${city[2].toFixed(1)}`
 
-    markup += `<path d="${path}" fill="none" stroke="#8A68FF" stroke-width="2" stroke-dasharray="5 7" opacity=".8"><animate attributeName="stroke-dashoffset" from="0" to="-48" dur="2.4s" repeatCount="indefinite"/></path><circle r="4.5" fill="#16D8C1"><animateMotion dur="${3 + index * 0.6}s" begin="${index * 0.5}s" repeatCount="indefinite" path="${path}"/></circle>`
+    markup += `<path class="corridor" d="${path}"><animate attributeName="stroke-dashoffset" from="0" to="-48" dur="2.4s" repeatCount="indefinite"/></path><circle class="trail" r="4.5"><animateMotion dur="${3 + index * 0.6}s" begin="${index * 0.5}s" repeatCount="indefinite" path="${path}"/></circle>`
   })
 
   cities.forEach((city, index) => {
     const radius = index ? 6 : 10
     const anchor = city[3]
 
-    markup += `<circle cx="${city[1]}" cy="${city[2]}" r="${radius}" fill="${index ? '#22BCA8' : '#16D8C1'}"/><circle cx="${city[1]}" cy="${city[2]}" r="${radius}" fill="none" stroke="#16D8C1"><animate attributeName="r" from="${radius}" to="${radius * 3}" dur="2.6s" repeatCount="indefinite"/><animate attributeName="opacity" from=".8" to="0" dur="2.6s" repeatCount="indefinite"/></circle><text class="ct" x="${anchor === 'end' ? city[1] - 14 : city[1] + 14}" y="${city[2] + 5}" text-anchor="${anchor}">${city[0]}</text>`
+    markup += `<circle class="city${index ? '' : ' city--origin'}" cx="${city[1]}" cy="${city[2]}" r="${radius}"/><circle class="pulse" cx="${city[1]}" cy="${city[2]}" r="${radius}"><animate attributeName="r" from="${radius}" to="${radius * 3}" dur="2.6s" repeatCount="indefinite"/><animate attributeName="opacity" from=".8" to="0" dur="2.6s" repeatCount="indefinite"/></circle><text class="ct" x="${anchor === 'end' ? city[1] - 14 : city[1] + 14}" y="${city[2] + 5}" text-anchor="${anchor}">${city[0]}</text>`
   })
 
   $('#mp').innerHTML = markup

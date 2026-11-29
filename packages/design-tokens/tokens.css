@@ -1,33 +1,35 @@
 /*
- * Tokens de diseño compartidos por la landing y la plataforma web.
- * Fuente única de verdad para color, tipografía, espaciado y radios.
+ * Tokens de diseño de la plataforma web.
+ * Paleta base: --psf-navy (primary) · --psf-blue (secondary) · --psf-lime (tertiary) · --psf-neutral (neutral)
  * Consumir los tokens semánticos (--color-*, --psf-text-*) en los componentes;
  * la paleta (--psf-*) es solo para definir esos alias.
  */
 :root {
   /* Paleta */
-  --psf-teal-50: #effaf7;
-  --psf-teal-100: #d3f2ea;
-  --psf-teal-300: #7fd8c6;
-  --psf-teal-400: #2dd4bf;
-  --psf-teal-500: #12a594;
-  --psf-teal-600: #0e8478;
-  --psf-teal-700: #0b6b62;
-  --psf-teal-900: #063c37;
+  --psf-navy-950: #0a192f;
+  --psf-navy-900: #112240;
+  --psf-navy-800: #172a45;
+  --psf-navy-700: #22314d;
 
-  --psf-slate-50: #f7f9fb;
-  --psf-slate-100: #eef2f6;
-  --psf-slate-200: #dde5ee;
-  --psf-slate-400: #94a3b8;
-  --psf-slate-500: #64748b;
-  --psf-slate-700: #334155;
-  --psf-slate-900: #0f172a;
-  --psf-slate-950: #080d18;
+  --psf-blue-50: #e8f0fe;
+  --psf-blue-400: #60a5fa;
+  --psf-blue-500: #3b82f6;
+  --psf-blue-600: #2563eb;
+  --psf-blue-700: #1d4ed8;
 
-  --psf-amber-300: #fcd34d;
-  --psf-amber-500: #f59e0b;
+  --psf-lime-300: #cef324;
+
+  --psf-neutral-50: #f4f4f6;
+  --psf-neutral-100: #e9ebf0;
+  --psf-neutral-200: #e1e4ea;
+
+  --psf-slate-400: #93a1b8;
+  --psf-slate-500: #55627d;
+
   --psf-green-600: #15803d;
-  --psf-red-600: #b91c1c;
+  --psf-green-400: #4ade80;
+  --psf-red-600: #dc2626;
+  --psf-red-400: #f87171;
   --psf-white: #ffffff;
 
   /* Tipografía */
@@ -68,27 +70,28 @@
   --psf-radius-full: 999px;
 
   /* Sombras */
-  --psf-shadow-sm: 0 1px 2px rgb(15 23 42 / 0.06), 0 1px 3px rgb(15 23 42 / 0.08);
-  --psf-shadow-md: 0 12px 24px -12px rgb(15 23 42 / 0.25);
-  --psf-shadow-lg: 0 32px 64px -32px rgb(15 23 42 / 0.35);
+  --psf-shadow-sm: 0 1px 2px rgb(10 25 47 / 0.06), 0 1px 3px rgb(10 25 47 / 0.08);
+  --psf-shadow-md: 0 12px 24px -12px rgb(10 25 47 / 0.25);
+  --psf-shadow-lg: 0 32px 64px -32px rgb(10 25 47 / 0.35);
 
   /* Layout */
   --psf-container: 72rem;
   --psf-header-height: 4.5rem;
 
   /* Tokens semánticos: tema claro */
-  --color-bg: var(--psf-slate-50);
+  --color-bg: var(--psf-neutral-50);
   --color-surface: var(--psf-white);
-  --color-surface-muted: var(--psf-slate-100);
-  --color-text: var(--psf-slate-900);
+  --color-surface-muted: var(--psf-neutral-100);
+  --color-text: var(--psf-navy-950);
   --color-text-muted: var(--psf-slate-500);
-  --color-border: var(--psf-slate-200);
-  --color-primary: var(--psf-teal-700);
-  --color-primary-strong: var(--psf-teal-900);
-  --color-primary-soft: var(--psf-teal-100);
+  --color-border: var(--psf-neutral-200);
+  --color-primary: var(--psf-blue-600);
+  --color-primary-strong: var(--psf-blue-700);
+  --color-primary-soft: var(--psf-blue-50);
   --color-on-primary: var(--psf-white);
-  --color-accent: var(--psf-amber-500);
-  --color-focus: var(--psf-teal-600);
+  --color-accent: var(--psf-lime-300);
+  --color-on-accent: var(--psf-navy-950);
+  --color-focus: var(--psf-blue-600);
   --color-success: var(--psf-green-600);
   --color-danger: var(--psf-red-600);
 
@@ -97,20 +100,21 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --color-bg: var(--psf-slate-950);
-    --color-surface: #101a2b;
-    --color-surface-muted: #16213a;
-    --color-text: #e8eef7;
+    --color-bg: var(--psf-navy-950);
+    --color-surface: var(--psf-navy-900);
+    --color-surface-muted: var(--psf-navy-800);
+    --color-text: var(--psf-neutral-50);
     --color-text-muted: var(--psf-slate-400);
-    --color-border: #243049;
-    --color-primary: var(--psf-teal-400);
-    --color-primary-strong: var(--psf-teal-300);
-    --color-primary-soft: rgb(45 212 191 / 0.14);
-    --color-on-primary: #04231f;
-    --color-accent: var(--psf-amber-300);
-    --color-focus: var(--psf-teal-300);
-    --color-success: #4ade80;
-    --color-danger: #f87171;
+    --color-border: var(--psf-navy-700);
+    --color-primary: var(--psf-blue-600);
+    --color-primary-strong: var(--psf-blue-700);
+    --color-primary-soft: rgb(37 99 235 / 0.18);
+    --color-on-primary: var(--psf-white);
+    --color-accent: var(--psf-lime-300);
+    --color-on-accent: var(--psf-navy-950);
+    --color-focus: var(--psf-blue-400);
+    --color-success: var(--psf-green-400);
+    --color-danger: var(--psf-red-400);
 
     color-scheme: dark;
   }

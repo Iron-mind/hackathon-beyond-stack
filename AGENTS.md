@@ -101,10 +101,13 @@ Ejecuta todo desde la raíz del repositorio. Requiere Node.js >= 22.12.
 ### Estilos
 
 - La plataforma toma sus tokens de `packages/design-tokens/tokens.css` (tokens semánticos
-  `--color-*`, `--psf-*`). No escribas valores hex ni tamaños mágicos en sus componentes.
+  `--color-*`, `--psf-*`). Paleta base: `--psf-navy` (#0A192F), `--psf-blue` (#2563EB),
+  `--psf-lime` (#CEF324) y `--psf-neutral` (#F4F4F6). No escribas valores hex ni tamaños mágicos
+  en sus componentes.
 - La landing tiene su propia capa de marca IROVAK en `apps/landing/src/styles/tokens.css`
-  (`--bg`, `--tx`, `--aq`, `--vi`, …). Si la plataforma adopta la identidad IROVAK, mover esos
-  valores a `packages/design-tokens` en lugar de duplicarlos.
+  (`--primary` #0A192F, `--secondary` #2563EB, `--tertiary` #CEF324, `--neutral` #F4F4F6). Si la
+  plataforma adopta la identidad de la landing, mover esos valores a `packages/design-tokens` en
+  lugar de duplicarlos.
 - Nombres de clase tipo BEM: `.card`, `.card__title`, `.btn--primary`.
 - Los estilos de un componente van en un CSS contiguo importado por ese componente.
 - Sin estilos inline, salvo valores calculados en tiempo de ejecución.
