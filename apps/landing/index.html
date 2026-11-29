@@ -2,244 +2,448 @@
 <html lang="es">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Plata sin fronteras · Prototipo</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>IROVAK · Money moves. Families connect.</title>
     <meta
       name="description"
-      content="Prototipo de una plataforma para mover dinero entre fronteras con costos claros, tiempos visibles y evidencia verificable."
+      content="IROVAK ayuda a enviar dinero a tu familia con costos a la vista, autorización explícita y seguimiento en vivo. Demo en sandbox."
     />
-    <meta name="theme-color" content="#0b6b62" />
+    <meta name="theme-color" content="#F5F6FF" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0B102B" media="(prefers-color-scheme: dark)" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Inter:wght@400;500;600&family=DM+Sans:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
     <link rel="stylesheet" href="/src/styles/main.css" />
     <script type="module" src="/src/scripts/main.js"></script>
   </head>
   <body>
-    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+    <a class="skip-link" href="#top">Saltar al contenido</a>
 
-    <header class="site-header">
-      <div class="container site-header__inner">
-        <a class="brand" href="#inicio" aria-label="Plata sin fronteras, volver al inicio">
-          <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
-            <rect width="32" height="32" rx="8" fill="currentColor" opacity="0.14" />
-            <g
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            >
-              <path d="M8 12.5h13" />
-              <path d="m17 8.5 4 4-4 4" />
-              <path d="M24 19.5H11" />
-              <path d="m15 15.5-4 4 4 4" />
-            </g>
-          </svg>
-          <span class="brand__name">Plata sin fronteras</span>
+    <svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false">
+      <defs>
+        <linearGradient id="cg" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#16D8C1" />
+          <stop offset="1" stop-color="#8A68FF" />
+        </linearGradient>
+        <symbol id="lg" viewBox="0 0 48 48">
+          <circle
+            cx="24"
+            cy="24"
+            r="20"
+            fill="none"
+            stroke="#8A68FF"
+            stroke-width="2.5"
+            stroke-linecap="round"
+            stroke-dasharray="104 22"
+            transform="rotate(-40 24 24)"
+          >
+            <animateTransform
+              attributeName="transform"
+              type="rotate"
+              from="-40 24 24"
+              to="320 24 24"
+              dur="14s"
+              repeatCount="indefinite"
+            />
+          </circle>
+          <path
+            d="M17 12v24M17 24c7 0 10-6 15-11M17 24c7 0 10 6 15 11"
+            stroke="#16D8C1"
+            stroke-width="4.4"
+            stroke-linecap="round"
+            fill="none"
+          />
+          <path
+            d="M34 6.5l1.7 3.8 3.8 1.7-3.8 1.7L34 17.5l-1.7-3.8-3.8-1.7 3.8-1.7z"
+            fill="#8A68FF"
+          />
+          <circle cx="34" cy="36" r="3.2" fill="#16D8C1" />
+        </symbol>
+        <symbol id="i-link" viewBox="0 0 48 48">
+          <circle cx="10" cy="30" r="5" />
+          <circle cx="38" cy="30" r="5" />
+          <path d="M14 26C20 10 28 10 34 26" />
+        </symbol>
+        <symbol id="i-care" viewBox="0 0 48 48">
+          <path d="M24 41C9 31 6 21 11 14c4-5 10-4 13 2 3-6 9-7 13-2 5 7 2 17-13 27z" />
+        </symbol>
+        <symbol id="i-shield" viewBox="0 0 48 48">
+          <path d="M24 6l14 5v11c0 9-6 15-14 20-8-5-14-11-14-20V11z" />
+          <path d="M17 24l5 5 9-10" />
+        </symbol>
+        <symbol id="i-ai" viewBox="0 0 48 48">
+          <path d="M24 6l4.5 13.5L42 24l-13.5 4.5L24 42l-4.5-13.5L6 24l13.5-4.5z" />
+        </symbol>
+        <symbol id="i-live" viewBox="0 0 48 48">
+          <circle cx="24" cy="24" r="4" />
+          <circle cx="24" cy="24" r="11" />
+          <circle cx="24" cy="24" r="19" stroke-dasharray="4 6" />
+        </symbol>
+      </defs>
+    </svg>
+
+    <nav aria-label="Principal">
+      <div class="wrap">
+        <a class="wm" href="#top">
+          <svg width="34" height="34" aria-hidden="true"><use href="#lg" /></svg>
+          IROVAK
         </a>
-
-        <button
-          class="nav-toggle"
-          type="button"
-          aria-expanded="false"
-          aria-controls="site-nav"
-          aria-label="Abrir menú"
-        >
-          <span class="nav-toggle__bars" aria-hidden="true"></span>
-        </button>
-
-        <nav class="site-nav" id="site-nav" aria-label="Navegación principal">
-          <ul class="site-nav__list">
-            <li><a href="#problema">Problema</a></li>
-            <li><a href="#como-funciona">Cómo funciona</a></li>
-            <li><a href="#alcance">Alcance</a></li>
-            <li><a class="btn btn--primary btn--sm" href="%APP_URL%">Abrir plataforma</a></li>
-          </ul>
-        </nav>
+        <span class="sp"></span>
+        <a class="l" href="#como">Cómo funciona</a>
+        <a class="l" href="#seguimiento">Seguimiento</a>
+        <a class="l" href="#app">App</a>
+        <a class="l" href="#marca">Marca</a>
+        <a class="l" href="#seguridad">Seguridad</a>
+        <button class="g" id="th" type="button" aria-label="Cambiar tema">◐</button>
+        <button class="op" type="button">Hablar con la nube</button>
       </div>
-    </header>
+    </nav>
 
-    <main id="contenido">
-      <section class="hero" id="inicio" aria-labelledby="hero-title">
-        <div class="hero__glow" aria-hidden="true"></div>
-        <div class="container hero__inner">
-          <div class="hero__copy">
-            <p class="eyebrow">Hackathon Beyond Stack · Prototipo</p>
-            <h1 id="hero-title">Mover dinero entre fronteras, sin fricción innecesaria</h1>
-            <p class="hero__lead">
-              Estamos construyendo una propuesta para entender, comparar y seguir una operación
-              transfronteriza con costos claros, tiempos visibles y evidencia verificable.
-            </p>
-            <div class="hero__actions">
-              <a class="btn btn--primary" href="%APP_URL%">Explorar la plataforma</a>
-              <a class="btn btn--ghost" href="#como-funciona">Ver cómo funciona</a>
-            </div>
-            <p class="hero__note">Demostración con datos ficticios. No mueve dinero real.</p>
-          </div>
-
-          <aside class="quote-card" aria-label="Cotización ilustrativa">
-            <div class="quote-card__head">
-              <span class="badge badge--soft">Ejemplo</span>
-              <span class="quote-card__title">Cotización ilustrativa</span>
-            </div>
-            <dl class="quote-card__rows">
-              <div>
-                <dt>Envías</dt>
-                <dd>US$ 250,00</dd>
-              </div>
-              <div>
-                <dt>Recibe</dt>
-                <dd class="is-strong">MX$ 4.512,50</dd>
-              </div>
-              <div>
-                <dt>Costo estimado</dt>
-                <dd>US$ 3,75</dd>
-              </div>
-              <div>
-                <dt>Tiempo estimado</dt>
-                <dd>≈ 12 min</dd>
-              </div>
-            </dl>
-            <p class="quote-card__foot">
-              Datos ficticios. La disponibilidad depende del caso de uso que definamos.
-            </p>
-          </aside>
-        </div>
-      </section>
-
-      <section class="section section--muted" id="problema" aria-labelledby="problema-title">
-        <div class="container">
-          <div class="section__header">
-            <p class="eyebrow">Problema</p>
-            <h2 id="problema-title">Las barreras que queremos reducir</h2>
-            <p class="section__lead">
-              Antes de elegir una solución estamos investigando dónde duele el proceso
-              transfronterizo.
-            </p>
-          </div>
-
-          <ul class="grid">
-            <li class="card">
-              <h3>Costos poco claros</h3>
-              <p>Comisiones, spreads y cargos que aparecen recién al confirmar.</p>
-            </li>
-            <li class="card">
-              <h3>Tiempos inciertos</h3>
-              <p>Sin una estimación confiable de cuándo llega el dinero.</p>
-            </li>
-            <li class="card">
-              <h3>Acceso desigual</h3>
-              <p>Métodos y plataformas que no están disponibles en todos los contextos.</p>
-            </li>
-            <li class="card">
-              <h3>Poca trazabilidad</h3>
-              <p>Dificultad para demostrar qué pasó con una operación y cuándo.</p>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <section class="section" id="como-funciona" aria-labelledby="como-funciona-title">
-        <div class="container">
-          <div class="section__header">
-            <p class="eyebrow">Flujo candidato</p>
-            <h2 id="como-funciona-title">Cómo imaginamos la experiencia</h2>
-            <p class="section__lead">
-              Un recorrido de extremo a extremo, ajustable al problema que validemos.
-            </p>
-          </div>
-
-          <ol class="steps">
-            <li class="step">
-              <span class="step__number" aria-hidden="true">1</span>
-              <h3>Describe tu necesidad</h3>
-              <p>Monto, destino y contexto de la operación.</p>
-            </li>
-            <li class="step">
-              <span class="step__number" aria-hidden="true">2</span>
-              <h3>Compara opciones</h3>
-              <p>Costo, tiempo y condiciones en un solo lugar.</p>
-            </li>
-            <li class="step">
-              <span class="step__number" aria-hidden="true">3</span>
-              <h3>Confirma la operación</h3>
-              <p>Un resumen claro antes de aceptar.</p>
-            </li>
-            <li class="step">
-              <span class="step__number" aria-hidden="true">4</span>
-              <h3>Sigue el estado</h3>
-              <p>Cada paso registrado, con evidencia verificable.</p>
-            </li>
-          </ol>
-        </div>
-      </section>
-
-      <section class="section section--muted" id="alcance" aria-labelledby="alcance-title">
-        <div class="container">
-          <div class="section__header">
-            <p class="eyebrow">Alcance</p>
-            <h2 id="alcance-title">Lo que el prototipo sí y no hace</h2>
-            <p class="section__lead">
-              Preferimos un flujo acotado y demostrable antes que prometer cobertura total.
-            </p>
-          </div>
-
-          <div class="scope">
-            <div class="scope__panel">
-              <h3>Lo que buscamos demostrar</h3>
-              <ul class="scope__list scope__list--in">
-                <li>Un flujo completo de extremo a extremo.</li>
-                <li>Costos y tiempos comprensibles antes de confirmar.</li>
-                <li>Estados y errores que la persona usuaria pueda interpretar.</li>
-                <li>Registro y evidencia de la operación.</li>
-              </ul>
-            </div>
-            <div class="scope__panel">
-              <h3>Lo que dejamos fuera</h3>
-              <ul class="scope__list scope__list--out">
-                <li>Operaciones reales de dinero.</li>
-                <li>Cobertura mundial de países y monedas.</li>
-                <li>Integraciones financieras sin evaluar ni autorizar.</li>
-                <li>Automatización sin supervisión en pasos sensibles.</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section class="section" id="explorar" aria-labelledby="explorar-title">
-        <div class="container">
+    <main class="wrap" id="top">
+      <div class="hero">
+        <div>
+          <span class="pill">
+            <i class="dot" aria-hidden="true"></i>Family Care AI · demo en sandbox
+          </span>
+          <h1>Money moves.<br /><span>Families connect.</span></h1>
+          <p>
+            Cuéntale a tu asistente qué necesita tu familia, con tus propias palabras y modismos.
+            Compara opciones con costos a la vista, autoriza tú y sigue tu envío en vivo con un
+            código.
+          </p>
           <div class="cta">
-            <p class="eyebrow">Plataforma</p>
-            <h2 id="explorar-title">Explora el prototipo</h2>
-            <p>La base ya está lista. Recorre la plataforma y sigue el avance del proyecto.</p>
-            <div class="cta__actions">
-              <a class="btn btn--primary" href="%APP_URL%">Abrir plataforma</a>
-              <a
-                class="btn btn--ghost"
-                href="https://github.com/Iron-mind/hackathon-beyond-stack#readme"
-                target="_blank"
-                rel="noreferrer"
-                >Leer el README</a
-              >
+            <button class="op" type="button">Empezar a ayudar a mi familia</button>
+            <button class="g" type="button" data-scroll-to="seguimiento">Seguir un envío</button>
+          </div>
+        </div>
+        <div class="map rv">
+          <svg
+            id="mp"
+            viewBox="0 0 540 580"
+            role="img"
+            aria-label="Mapa de América Latina con corredores de envío desde Lima"
+          ></svg>
+          <div class="chip c1">
+            <b>Mamá · Bogotá</b><span class="mu">Acreditada (simulada) ✓</span>
+          </div>
+          <div class="chip c2">
+            <b>Tú autorizas</b><span class="mu">Cada envío, sin excepción</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="mq" role="region" aria-label="Corredores en sandbox"><div id="mq"></div></div>
+
+      <section id="como" aria-labelledby="como-title">
+        <h2 class="rv" id="como-title">Una conversación en lugar de un formulario</h2>
+        <p class="sub rv">
+          Family Care AI entiende la situación, ordena la prioridad de soporte y te muestra todo
+          antes de pedirte autorización.
+        </p>
+        <div class="grid">
+          <div class="card rv">
+            <div class="ic" aria-hidden="true">💬</div>
+            <h3>1. Cuéntale</h3>
+            <p class="mu">
+              Escribe o habla. Tu asistente habla como tú: peruano, colombiano, argentino o
+              mexicano.
+            </p>
+          </div>
+          <div class="card rv">
+            <div class="ic" aria-hidden="true">⚖️</div>
+            <h3>2. Compara</h3>
+            <p class="mu">
+              Comisión del proveedor, comisión de IROVAK, margen de cambio y monto que recibe tu
+              familiar.
+            </p>
+          </div>
+          <div class="card rv">
+            <div class="ic" aria-hidden="true">🔐</div>
+            <h3>3. Autoriza</h3>
+            <p class="mu">
+              Nada se envía sin tu confirmación explícita. La IA nunca mueve dinero por su cuenta.
+            </p>
+          </div>
+          <div class="card rv">
+            <div class="ic" aria-hidden="true">📡</div>
+            <h3>4. Sigue</h3>
+            <p class="mu">
+              Recibes un código único para ver el estado de tu envío paso a paso en tiempo real.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="app" aria-labelledby="app-title">
+        <div class="two">
+          <div>
+            <h2 class="rv" id="app-title">Tu familia, en tu bolsillo</h2>
+            <p class="sub rv">
+              La misma conversación, pensada para el celular: hablas, comparas y autorizas en un par
+              de toques.
+            </p>
+            <ul class="fl rv">
+              <li>
+                <svg viewBox="0 0 48 48" aria-hidden="true"><use href="#i-care" /></svg>
+                <span
+                  ><b>Habla a tu manera</b><br /><span class="mu"
+                    >Texto o voz, con los modismos que elijas.</span
+                  ></span
+                >
+              </li>
+              <li>
+                <svg viewBox="0 0 48 48" aria-hidden="true"><use href="#i-link" /></svg>
+                <span
+                  ><b>Costos a la vista</b><br /><span class="mu"
+                    >Comisiones, margen de cambio y lo que recibe tu familiar.</span
+                  ></span
+                >
+              </li>
+              <li>
+                <svg viewBox="0 0 48 48" aria-hidden="true"><use href="#i-shield" /></svg>
+                <span
+                  ><b>Tú autorizas</b><br /><span class="mu"
+                    >Ningún envío sale sin tu confirmación.</span
+                  ></span
+                >
+              </li>
+              <li>
+                <svg viewBox="0 0 48 48" aria-hidden="true"><use href="#i-live" /></svg>
+                <span
+                  ><b>Seguimiento en vivo</b><br /><span class="mu"
+                    >Un código para ver cada etapa.</span
+                  ></span
+                >
+              </li>
+            </ul>
+          </div>
+          <div class="pw rv">
+            <div
+              class="phone"
+              role="img"
+              aria-label="Maqueta animada de la app IROVAK en un celular"
+            >
+              <div class="pt"><span>9:41</span><span>5G ▮▮▮</span></div>
+              <div class="pa">
+                <svg width="30" height="22" viewBox="0 0 100 70" aria-hidden="true">
+                  <path
+                    d="M26 62C8 62 3 40 19 34 15 14 38 6 48 20 56 4 82 10 80 32 98 32 100 62 78 62Z"
+                    fill="url(#cg)"
+                  />
+                </svg>
+                <div><b>Kira</b><br /><small>en línea · demo</small></div>
+              </div>
+              <div id="pm"></div>
+              <div class="pf2">Escribe o habla…</div>
             </div>
           </div>
+        </div>
+      </section>
+
+      <section id="seguimiento" aria-labelledby="seguimiento-title">
+        <h2 class="rv" id="seguimiento-title">Seguimiento en tiempo real</h2>
+        <p class="sub rv">
+          Ingresa tu código IRV. En esta demo los estados avanzan con una simulación cronometrada,
+          no con un proveedor real.
+        </p>
+        <div class="trk">
+          <div class="card">
+            <div class="bar">
+              <input
+                id="ci"
+                placeholder="IRV-XXXX-XXXX"
+                aria-label="Código de seguimiento"
+                maxlength="13"
+                autocomplete="off"
+              />
+              <button id="cb" type="button">Buscar</button>
+            </div>
+            <div class="hs" id="hs"></div>
+            <p class="mu" id="cm" aria-live="polite"></p>
+          </div>
+          <div class="card" id="tk">
+            <p class="mu">
+              Aquí verás el estado de tu envío. Haz uno con la nube y aparecerá su código.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="seguridad" aria-labelledby="seguridad-title">
+        <h2 class="rv" id="seguridad-title">Confianza antes que velocidad</h2>
+        <p class="sub rv">
+          Diseñado con cumplimiento desde el inicio. Este prototipo no es una entidad financiera
+          licenciada ni custodia fondos.
+        </p>
+        <div class="grid">
+          <div class="card rv">
+            <h3>Sin autorización, no hay envío</h3>
+            <p class="mu">Los agentes sugieren; tú decides.</p>
+          </div>
+          <div class="card rv">
+            <h3>Auditoría visible</h3>
+            <p class="mu">Cada paso queda registrado con hora.</p>
+          </div>
+          <div class="card rv">
+            <h3>Tu salud es privada</h3>
+            <p class="mu">No monetizamos información médica ni familiar.</p>
+          </div>
+          <div class="card rv">
+            <h3>Humano en casos críticos</h3>
+            <p class="mu">Ante una emergencia te orientamos a ayuda real, sin esperar un giro.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="marca" aria-labelledby="marca-title">
+        <h2 class="rv" id="marca-title">Un sistema de marca con significado</h2>
+        <p class="sub rv">
+          El anillo abierto es la familia; la chispa violeta, la inteligencia; el nodo turquesa,
+          quien recibe. El anillo gira despacio: el dinero siempre está en movimiento.
+        </p>
+        <div class="bg2 rv">
+          <div class="bt bd">
+            <svg width="92" height="92" aria-hidden="true"><use href="#lg" /></svg>
+            <span class="wm">IROVA<em>K</em></span>
+            <span class="bt__meta">Money moves. Families connect.</span>
+          </div>
+          <div class="bt bl">
+            <svg width="92" height="92" aria-hidden="true"><use href="#lg" /></svg>
+            <span class="wm">IROVA<em>K</em></span>
+            <span class="bt__cap">Versión sobre fondo claro</span>
+          </div>
+          <div class="bt bl">
+            <div class="sq">
+              <svg width="62" height="62" aria-hidden="true"><use href="#lg" /></svg>
+            </div>
+            <span class="bt__cap">Ícono de app</span>
+          </div>
+          <div class="bt bd">
+            <div class="sy" id="sy"></div>
+            <span class="bt__cap">Símbolos del sistema</span>
+          </div>
+          <div class="bt bl">
+            <div class="sw">
+              <i class="sw--ink">#0B102B</i><i class="sw--aqua">#16D8C1</i
+              ><i class="sw--violet">#8A68FF</i><i class="sw--teal">#22BCA8</i
+              ><i class="sw--paper">#F5F6FF</i>
+            </div>
+            <span class="bt__cap">Paleta</span>
+          </div>
+          <div class="bt bd">
+            <span class="bt__aa">Aa</span>
+            <span class="bt__type">Sora · títulos y marca</span>
+            <span class="bt__body">Inter · cifras y datos</span>
+            <span class="bt__support">DM Sans · apoyo</span>
+          </div>
+        </div>
+      </section>
+
+      <section id="impacto" aria-labelledby="impacto-title">
+        <h2 class="rv" id="impacto-title">Impacto medido en esta sesión</h2>
+        <p class="sub rv">
+          Solo cuenta lo ocurrido en tu demo. No son resultados reales de clientes.
+        </p>
+        <div class="kp card rv">
+          <div><b id="k1">0</b><span class="mu">familiares conectados</span></div>
+          <div><b id="k2">0</b><span class="mu">envíos simulados exitosos</span></div>
+          <div><b id="k3">—</b><span class="mu">costo total promedio</span></div>
+          <div><b id="k4">—</b><span class="mu">entrega simulada prom.</span></div>
         </div>
       </section>
     </main>
 
-    <footer class="site-footer">
-      <div class="container site-footer__inner">
-        <div>
-          <p class="brand__name">Plata sin fronteras</p>
-          <p class="site-footer__note">
-            Proyecto en exploración para el Hackathon Beyond Stack. No procesa dinero real ni datos
-            personales.
-          </p>
-        </div>
-        <div class="site-footer__meta">
-          <p>© <span data-current-year>2026</span> Plata sin fronteras</p>
-        </div>
+    <footer>
+      <div class="wrap">
+        IROVAK · Prototipo de concurso. No es una entidad financiera licenciada; no se mueve dinero
+        real. Tasas, proveedores y personas son ficticios o de ejemplo.
       </div>
     </footer>
+
+    <div id="hint">¿Te ayudo? ☁️</div>
+
+    <button
+      id="fab"
+      type="button"
+      aria-label="Abrir asistente"
+      aria-expanded="false"
+      aria-controls="pn"
+    >
+      <svg viewBox="0 0 100 70" width="92" height="70" aria-hidden="true">
+        <path
+          d="M26 62C8 62 3 40 19 34 15 14 38 6 48 20 56 4 82 10 80 32 98 32 100 62 78 62Z"
+          fill="url(#cg)"
+        />
+        <circle cx="40" cy="38" r="4" fill="#0B102B" />
+        <circle cx="60" cy="38" r="4" fill="#0B102B" />
+        <path
+          d="M42 48q8 7 16 0"
+          stroke="#0B102B"
+          stroke-width="3"
+          fill="none"
+          stroke-linecap="round"
+        />
+      </svg>
+    </button>
+
+    <aside id="pn" role="dialog" aria-label="Asistente IROVAK" aria-hidden="true">
+      <div class="ph">
+        <svg width="30" height="22" viewBox="0 0 100 70" aria-hidden="true">
+          <path
+            d="M26 62C8 62 3 40 19 34 15 14 38 6 48 20 56 4 82 10 80 32 98 32 100 62 78 62Z"
+            fill="url(#cg)"
+          />
+        </svg>
+        <div>
+          <b id="an">Kira</b>
+          <small><i class="dot dot--inline" aria-hidden="true"></i> en línea · demo</small>
+        </div>
+        <span class="sp"></span>
+        <button class="g" id="gb" type="button" aria-label="Personalizar">⚙</button>
+        <button class="g" id="cx" type="button" aria-label="Cerrar">✕</button>
+      </div>
+
+      <div id="set">
+        <label
+          >Modismos
+          <select id="sd">
+            <option value="neu">Neutro</option>
+            <option value="pe">Peruano</option>
+            <option value="co">Colombiano</option>
+            <option value="ar">Argentino</option>
+            <option value="mx">Mexicano</option>
+          </select>
+        </label>
+        <label
+          >Trato
+          <select id="st">
+            <option value="c">Cálido y cercano</option>
+            <option value="f">Formal y cortés</option>
+          </select>
+        </label>
+        <label>Nombre del agente<input id="sa" maxlength="16" /></label>
+        <label>Tu nombre<input id="su" maxlength="20" /></label>
+        <div class="f mu" id="sr"></div>
+      </div>
+
+      <div id="ms" aria-live="polite"></div>
+
+      <div class="pf">
+        <button class="g" id="mic" type="button" aria-label="Hablar">🎙</button>
+        <input id="inp" placeholder="Escribe o habla…" aria-label="Mensaje" />
+        <button id="snd" type="button" aria-label="Enviar">➤</button>
+      </div>
+
+      <div class="pf pf--plain">
+        <label class="mu"><input type="checkbox" id="tts" class="checkbox-inline" /> Voz</label>
+        <span class="spacer"></span>
+        <button class="g btn-xs" id="hu" type="button">Persona de soporte</button>
+        <button class="g btn-xs" id="rs" type="button">Reiniciar</button>
+      </div>
+    </aside>
   </body>
 </html>

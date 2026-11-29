@@ -1,4 +1,5 @@
-@import '@plata/design-tokens/tokens.css';
+@import './tokens.css';
 @import './base.css';
 @import './layout.css';
 @import './components.css';
+@import './assistant.css';

@@ -1,36 +1,55 @@
-const header = document.querySelector('.site-header')
-const toggle = document.querySelector('.nav-toggle')
-const nav = document.querySelector('#site-nav')
+import { $ } from './lib/dom.js'
+import { initAssistant } from './features/assistant.js'
+import { initBrandKit } from './features/brand.js'
+import { initMap } from './features/map.js'
+import { initPhoneDemo } from './features/phone.js'
+import { initTracking } from './features/tracking.js'
 
-if (header && toggle && nav) {
-  const isOpen = () => toggle.getAttribute('aria-expanded') === 'true'
+function initThemeToggle() {
+  $('#th').addEventListener('click', () => {
+    const root = document.documentElement
+    const isDark = root.dataset.theme
+      ? root.dataset.theme === 'dark'
+      : matchMedia('(prefers-color-scheme: dark)').matches
 
-  const setOpen = (open) => {
-    toggle.setAttribute('aria-expanded', String(open))
-    toggle.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú')
-    header.classList.toggle('nav-open', open)
-  }
-
-  toggle.addEventListener('click', () => {
-    setOpen(!isOpen())
-  })
-
-  nav.addEventListener('click', (event) => {
-    if (event.target instanceof Element && event.target.closest('a')) {
-      setOpen(false)
-    }
-  })
-
-  document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape' && isOpen()) {
-      setOpen(false)
-      toggle.focus()
-    }
+    root.dataset.theme = isDark ? 'light' : 'dark'
   })
 }
 
-const year = document.querySelector('[data-current-year]')
+function initScrollButtons() {
+  document.querySelectorAll('[data-scroll-to]').forEach((button) => {
+    button.addEventListener('click', () => {
+      window.location.hash = button.dataset.scrollTo
+    })
+  })
+}
 
-if (year) {
-  year.textContent = String(new Date().getFullYear())
+function initReveal() {
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in')
+        }
+      })
+    },
+    { threshold: 0.15 },
+  )
+
+  document.querySelectorAll('.rv').forEach((element) => observer.observe(element))
+}
+
+initThemeToggle()
+initScrollButtons()
+initReveal()
+initMap()
+initBrandKit()
+void initPhoneDemo()
+initAssistant()
+initTracking()
+
+if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  document
+    .querySelectorAll('animateMotion, animate, animateTransform')
+    .forEach((node) => node.remove())
 }

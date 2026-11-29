@@ -14,10 +14,10 @@ Guía para agentes de IA y personas que trabajen en este repositorio.
 ```text
 .
 ├─ apps/
-│  ├─ landing/           # Sitio público estático: HTML + CSS + JS, servido con Vite
+│  ├─ landing/           # Landing IROVAK: HTML + CSS + JS, servido con Vite
 │  └─ web/               # Plataforma: React 19 + TypeScript + Vite
 ├─ packages/
-│  └─ design-tokens/     # Tokens de diseño compartidos (CSS custom properties)
+│  └─ design-tokens/     # Tokens de diseño de la plataforma (CSS custom properties)
 ├─ AGENTS.md
 ├─ README.md
 └─ package.json          # Workspaces npm y scripts raíz
@@ -46,9 +46,16 @@ src/
 
 ```text
 src/
-├─ scripts/main.js       # Comportamiento mínimo (menú móvil, año del footer)
-└─ styles/               # main.css importa: base, layout y components
+├─ scripts/
+│  ├─ main.js            # Punto de entrada: tema, reveal e inicialización
+│  ├─ data.js            # Países, proveedores, dialectos y pasos de seguimiento
+│  ├─ lib/               # Utilidades DOM (elementos, formato de dinero) y estado
+│  └─ features/          # mapa, kit de marca, maqueta del celular, asistente y seguimiento
+└─ styles/               # tokens.css, base.css, layout.css, components.css, assistant.css
 ```
+
+La landing es una demo autocontenida: asistente con modismos, cotización simulada y seguimiento en
+vivo con datos ficticios.
 
 ## Comandos
 
@@ -93,10 +100,11 @@ Ejecuta todo desde la raíz del repositorio. Requiere Node.js >= 22.12.
 
 ### Estilos
 
-- Los colores, tipografía, espaciado y radios viven en `packages/design-tokens/tokens.css`.
-  No escribas valores hex ni tamaños mágicos en los componentes.
-- Usa tokens semánticos (`--color-*`, `--psf-text-*`, `--psf-space-*`). La paleta (`--psf-teal-*`)
-  solo sirve para definir esos alias.
+- La plataforma toma sus tokens de `packages/design-tokens/tokens.css` (tokens semánticos
+  `--color-*`, `--psf-*`). No escribas valores hex ni tamaños mágicos en sus componentes.
+- La landing tiene su propia capa de marca IROVAK en `apps/landing/src/styles/tokens.css`
+  (`--bg`, `--tx`, `--aq`, `--vi`, …). Si la plataforma adopta la identidad IROVAK, mover esos
+  valores a `packages/design-tokens` en lugar de duplicarlos.
 - Nombres de clase tipo BEM: `.card`, `.card__title`, `.btn--primary`.
 - Los estilos de un componente van en un CSS contiguo importado por ese componente.
 - Sin estilos inline, salvo valores calculados en tiempo de ejecución.
@@ -104,8 +112,10 @@ Ejecuta todo desde la raíz del repositorio. Requiere Node.js >= 22.12.
 ### Landing
 
 - HTML semántico, accesible y sin frameworks de UI. No introduzcas React en `apps/landing`.
-- Usa `%APP_URL%` para enlazar a la plataforma; el valor se resuelve desde `VITE_APP_URL`.
-- Mantén el copy alineado con el README y marca explícitamente los datos de ejemplo.
+- Mantén el copy de la demo (IROVAK / Family Care AI) y marca explícitamente los datos ficticios.
+- El script se divide en módulos por responsabilidad (`scripts/features/*`). No agregues lógica
+  nueva al HTML ni uses `onclick` inline.
+- La demo no mueve dinero real: cualquier integración debe seguir siendo simulada.
 
 ## Recetas
 
@@ -114,7 +124,8 @@ Ejecuta todo desde la raíz del repositorio. Requiere Node.js >= 22.12.
 - **Nuevo componente reutilizable**: agrégalo en `shared/ui/` y expórtalo en `shared/ui/index.ts`.
 - **Nueva integración**: el cliente HTTP vive en `shared/api/`; las llamadas concretas y sus tipos
   viven en la feature que las usa. Nunca hardcodees URLs o claves: usa `shared/config/env.ts`.
-- **Nuevo token**: agrégalo a `packages/design-tokens/tokens.css` y consúmelo por su alias semántico.
+- **Nuevo token**: en la plataforma, agrégalo a `packages/design-tokens/tokens.css` y consúmelo
+  por su alias semántico; en la landing, a `apps/landing/src/styles/tokens.css`.
 - **Nuevo paquete compartido**: créalo en `packages/<nombre>/` y decláralo como dependencia del app
   que lo use.
 

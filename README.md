@@ -34,13 +34,14 @@ El repositorio es un monorepo con npm workspaces:
 │  ├─ landing/          # Sitio publico: HTML + CSS + JS (Vite)
 │  └─ web/              # Plataforma web: React + TypeScript (Vite)
 ├─ packages/
-│  └─ design-tokens/    # Tokens de diseno compartidos (variables CSS)
+│  └─ design-tokens/    # Tokens de diseno de la plataforma (variables CSS)
 ├─ AGENTS.md            # Convenciones para agentes de IA y para el equipo
 ├─ package.json         # Scripts raiz y workspaces
 └─ README.md
 ```
 
-La landing presenta la propuesta y enlaza a la plataforma. La plataforma contiene el flujo del
+La landing implementa la demo de **IROVAK (Family Care AI)**: asistente con modismos, comparación
+de costos simulada y seguimiento en vivo con datos ficticios. La plataforma contiene el flujo del
 producto y se organiza por features (`src/features`), con codigo reutilizable en `src/shared`.
 
 Las reglas de arquitectura, capas y estilo estan en [AGENTS.md](./AGENTS.md).
@@ -171,13 +172,13 @@ Antes de implementar, se debe decidir:
 
 ## Tecnologias
 
-| Capa       | Eleccion                                                  | Motivo                                        |
-| ---------- | --------------------------------------------------------- | --------------------------------------------- |
-| Landing    | HTML + CSS + JavaScript, servida con Vite                 | Sitio publico liviano y facil de desplegar    |
-| Plataforma | React 19 + TypeScript + Vite                              | Componentes, tipado estricto y recarga rapida |
-| Ruteo      | React Router                                              | Rutas declarativas y manejo de errores        |
-| Estilos    | CSS con variables compartidas en `packages/design-tokens` | Consistencia visual sin dependencias extra    |
-| Calidad    | Oxlint + Prettier                                         | Lint y formato homogeneos                     |
+| Capa       | Eleccion                                                                                                       | Motivo                                        |
+| ---------- | -------------------------------------------------------------------------------------------------------------- | --------------------------------------------- |
+| Landing    | HTML + CSS + JavaScript, servida con Vite                                                                      | Sitio publico liviano y facil de desplegar    |
+| Plataforma | React 19 + TypeScript + Vite                                                                                   | Componentes, tipado estricto y recarga rapida |
+| Ruteo      | React Router                                                                                                   | Rutas declarativas y manejo de errores        |
+| Estilos    | CSS con variables: `packages/design-tokens` (plataforma) y `apps/landing/src/styles/tokens.css` (marca IROVAK) | Consistencia visual sin dependencias extra    |
+| Calidad    | Oxlint + Prettier                                                                                              | Lint y formato homogeneos                     |
 
 La eleccion de backend, persistencia e integraciones sigue pendiente y depende del flujo elegido.
 No se debe seleccionar una tecnologia solo por popularidad o complejidad.
@@ -207,8 +208,8 @@ npm run typecheck    # verificacion de tipos de la plataforma
 npm run format       # formatea con prettier
 ```
 
-Cada aplicacion lee su configuracion desde su propio `.env.local` (ignorado por git). Usa los
-archivos `.env.example` de `apps/landing` y `apps/web` como plantilla.
+La plataforma lee su configuracion desde `apps/web/.env.local` (ignorado por git); usa
+`apps/web/.env.example` como plantilla. La landing no necesita variables de entorno.
 
 ## Validacion
 
