@@ -21,6 +21,8 @@ export const countries = {
   XX: ['Otro', 'USD'],
 } as const
 export type Country = keyof typeof countries
+export const countryName = (country: Country | null) =>
+  country && country !== 'XX' ? countries[country][0] : null
 
 // Unidades de cada activo por USD multiplicadas por 100.
 export const rates = {

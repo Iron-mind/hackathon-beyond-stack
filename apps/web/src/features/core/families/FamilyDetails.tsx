@@ -2,12 +2,13 @@ import { useState } from 'react'
 import { Link } from 'react-router'
 import { Button } from '@/shared/ui'
 import { localCurrency } from '../access/accounts'
-import { convert, formatDate, money } from '../currencies'
+import { convert, formatDate } from '../currencies'
 import { FamilyForm } from './FamilyForm'
 import { FamilyFunds } from './FamilyFunds'
 import { FamilyMembers } from './FamilyMembers'
 import { cancelWithdrawal, roleLabel, saveFamily } from './familyService'
 import { available, reserved, transactionsFor } from '../ledger'
+import { useMoney } from '../privacy'
 import { Modal } from '../ui/Modal'
 import { statusLabels } from '../models'
 import type { DemoState, Family, User } from '../models'
@@ -16,6 +17,7 @@ import { act } from '../store'
 import { TransactionList } from '../wallet/TransactionList'
 import { useOperation } from '../ui/useOperation'
 import { WithdrawalStatus } from './WithdrawalStatus'
+import { AmountsToggle } from '../wallet/AmountsToggle'
 
 export function FamilyDetails({
   family,
@@ -26,6 +28,7 @@ export function FamilyDetails({
   state: DemoState
   user: User
 }) {
+  const fmt = useMoney()
   const [editing, setEditing] = useState(false)
   const [requestId, setRequestId] = useState(
     () =>
@@ -65,18 +68,21 @@ export function FamilyDetails({
       </header>
       <section className="core-balance">
         <div className="core-stack">
-          <h2>Fondo familiar disponible</h2>
-          <strong>{money(funds)}</strong>
-          <p>≈ {money(convert(funds, 'USD', local), local)} en moneda local</p>
+          <div className="core-inline">
+            <h2>Fondo familiar disponible</h2>
+            <AmountsToggle />
+          </div>
+          <strong>{fmt(funds)}</strong>
+          <p>≈ {fmt(convert(funds, 'USD', local), local)} en moneda local</p>
           {reserved(state, family.id) > 0 && (
-            <p>Reservado para retiros · {money(reserved(state, family.id))}</p>
+            <p>Reservado para retiros · {fmt(reserved(state, family.id))}</p>
           )}
         </div>
         <dl className="core-details">
           <dt>Aportes</dt>
-          <dd>{money(contributed)}</dd>
+          <dd>{fmt(contributed)}</dd>
           <dt>Retiros</dt>
-          <dd>{money(withdrawn)}</dd>
+          <dd>{fmt(withdrawn)}</dd>
         </dl>
       </section>
       <nav className="core-actions" aria-label="Acciones del círculo familiar">
@@ -104,7 +110,7 @@ export function FamilyDetails({
               <li key={item.id} className="core-row">
                 <div>
                   <strong>
-                    {state.users[item.requestedBy]?.name ?? 'Integrante'} · {money(item.amount)}
+                    {state.users[item.requestedBy]?.name ?? 'Integrante'} · {fmt(item.amount)}
                   </strong>
                   <small>
                     {statusLabels[item.status]} · {formatDate(item.createdAt)}

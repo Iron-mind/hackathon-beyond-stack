@@ -1,8 +1,9 @@
 import { useState } from 'react'
 import { Button } from '@/shared/ui'
-import { formatDate, money } from '../currencies'
+import { formatDate } from '../currencies'
 import { Modal } from '../ui/Modal'
 import { statusLabels, transactionLabels } from '../models'
+import { useMoney } from '../privacy'
 import type { DemoState, Transaction } from '../models'
 
 function isIncome(transaction: Transaction) {
@@ -24,6 +25,7 @@ export function TransactionList({
   state: DemoState
   family?: boolean
 }) {
+  const fmt = useMoney()
   const [selected, setSelected] = useState<string>()
   const details = transactions.find((transaction) => transaction.id === selected)
   if (!transactions.length) return <p className="core-empty">No hay transacciones para mostrar.</p>
@@ -59,7 +61,7 @@ export function TransactionList({
                 </span>
                 <strong className={incoming && completed ? 'core-positive' : undefined}>
                   {completed && (incoming ? '+' : outgoing ? '−' : '')}
-                  {money(amount, currency)}
+                  {fmt(amount, currency)}
                 </strong>
               </button>
             </li>
@@ -74,7 +76,7 @@ export function TransactionList({
               <code>{details.id}</code>
             </dd>
             <dt>Monto</dt>
-            <dd>{money(details.amount, details.currency)}</dd>
+            <dd>{fmt(details.amount, details.currency)}</dd>
             <dt>Estado</dt>
             <dd>{statusLabels[details.status]}</dd>
             <dt>Fecha y hora</dt>
@@ -106,7 +108,7 @@ export function TransactionList({
             {details.destinationAmount !== undefined && (
               <>
                 <dt>Monto acreditado</dt>
-                <dd>{money(details.destinationAmount, details.destinationCurrency)}</dd>
+                <dd>{fmt(details.destinationAmount, details.destinationCurrency)}</dd>
               </>
             )}
             {details.rate !== undefined && (
@@ -118,7 +120,7 @@ export function TransactionList({
             {details.fee !== undefined && (
               <>
                 <dt>Comisión</dt>
-                <dd>{money(details.fee, details.currency)}</dd>
+                <dd>{fmt(details.fee, details.currency)}</dd>
               </>
             )}
             {details.note && (
