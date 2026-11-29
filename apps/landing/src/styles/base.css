@@ -5,8 +5,9 @@
 }
 
 html {
+  --nav-height: 62px;
   scroll-behavior: smooth;
-  scroll-padding-top: calc(62px + env(safe-area-inset-top, 0px));
+  scroll-padding-top: calc(var(--nav-height) + env(safe-area-inset-top, 0px));
 }
 
 body {
